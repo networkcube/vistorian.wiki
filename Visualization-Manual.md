@@ -2,7 +2,7 @@ This page reads like a manual for the visualizations currently available in netw
 
 ## Node-Link Visualization
 
-**url**: `networkcube/visualizations/node-link`
+**url**: `networkcube/visualizations/nodelink`
 
 ###Visual Encodings
 
