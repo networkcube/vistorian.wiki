@@ -1,4 +1,4 @@
-## Create and merge branches
+## Create and delete Branches
 
 Create and switch to branch: 
 
