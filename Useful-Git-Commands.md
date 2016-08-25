@@ -1,3 +1,5 @@
+The `master` branch is the public one, where things are working. The `dev` branch is the one under general development and testing.
+
 ## Create and delete Branches
 
 Create and switch to branch: 
