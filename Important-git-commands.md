@@ -23,3 +23,6 @@ Delete local branch
 Delete remote branch:
 
 `$ git push origin :[name_of_your_new_branch]`
+
+More information: [https://github.com/Kunena/Kunena-Forum/wiki/Create-a-new-branch-with-git-and-manage-branches](https://github.com/Kunena/Kunena-Forum/wiki/Create-a-new-branch-with-git-and-manage-branches)
+
