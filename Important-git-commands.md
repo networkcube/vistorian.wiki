@@ -30,7 +30,7 @@ More information: [https://github.com/Kunena/Kunena-Forum/wiki/Create-a-new-bran
 
 Merge two branches
 
-`$ git checkout [main branch name]
-$ git merge [branch to merge into main branch]`
+    $ git checkout [main branch name]
+    $ git merge [branch to merge into main branch]
 
 More infor: [https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging](https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging)
