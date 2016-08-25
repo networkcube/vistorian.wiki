@@ -1,4 +1,4 @@
-## Create and merge brances
+## Create and merge branches
 
 Create and switch to branch: 
 
@@ -7,3 +7,19 @@ Create and switch to branch:
 Push branch to repository
 
 `$ git push origin [name_of_your_new_branch]`
+
+See all branches: 
+
+`$ git branch`
+
+Switch to branch: 
+
+`$ git checkout [name_of_your_new_branch]'
+
+Delete local branch
+
+`$ git branch -d [name_of_your_new_branch]`
+
+Delete remote branch:
+
+`$ git push origin :[name_of_your_new_branch]`
