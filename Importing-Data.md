@@ -1,4 +1,6 @@
-This page lists functions and data formats that networkcube is able to read automatically. 
+This page lists functions for networkcube to load data. There are two main ways to load data: 
+1. ''Manually'': you need to create node table, edge table, node schema, and link schema. This is explained at the section [Home](Home). 
+2. Through importers that can read a specific data format. For this, read on.
 
 All of the following methods require two parameters: 
 
