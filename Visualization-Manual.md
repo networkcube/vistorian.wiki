@@ -2,7 +2,8 @@ This page reads like a manual for the visualizations currently available in netw
 
 ## Node-Link Visualization
 
-**url**: `networkcube/visualizations/nodelink`
+**local url**: `networkcube/visualizations/nodelink`
+**global url**: `https://networkcube.github.io/networkcube/visualizations/nodelink` 
 
 ###Visual Encodings
 
