@@ -24,11 +24,11 @@ Execute these commands to install necessary tools (typescript, typings, gulp)
 
 Clone the git repo
 
-    git clone https://github.com/nathalieriche/networkcube-dev.git
+    git clone https://github.com/networkcube/networkcube.git
 
 ## Once you have everything installed and a local copy of the GIT repo
 
-In the root of the networkcube-dev directory:
+In the root of the networkcube directory:
 
     npm install
     cd src/server
