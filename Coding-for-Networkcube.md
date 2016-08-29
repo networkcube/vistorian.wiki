@@ -1,4 +1,9 @@
-This page is a documentation of strategies for developers contributing to networkcube.
+This page is a documentation of strategies for developers contributing to networkcube. 
+
+*Please read this page carefully before starting to make any changes.* 
+In doubt, contact benj.bach@gmail.com
+
+## Issues
 
 ## Branches
 
