@@ -54,4 +54,5 @@ In all other cases, please create a pull request:
 
 We will see your changes and will be able to authorize the changes, or request changes/tests as we see that your changes may conflict with other parts of the code.
 
+More on pull requests: [https://help.github.com/articles/creating-a-pull-request`](https://help.github.com/articles/creating-a-pull-request/)
 
