@@ -13,7 +13,7 @@ This repo contains three types of branches:
 In your own feature-branches
 
 * you are free to do what ever you want, (almost) no-one will care.
-* you **do not have** to push them to this repo
+* you **do not have** to push them to this repo, unless you prepare the final pull requests.
 * you can create a single branch `your-name` if you prefer this.
 * but please delete them whenever you don't need them anymore, i.e. when your changes are successfully merged into `dev`.
 
@@ -34,14 +34,14 @@ Work your changes while in `my-new-feature`.
 When you're done, please verify that your feature is working correctly. 
 
 ### 4. Commit changes
-Commit and push (if you want)  your changes to the `my-new-feature` branch.
+Commit and push your changes to the `my-new-feature` branch.
 
 `$ git commit -m 'my-feature working' -a`
 
 ### 5. Create pull request
 
-We advise you not to merge your changed explicitly into the `dev`, unless you really know what you do. 
-In all other cases, please create a pull request:
+We advise you not to merge your changed explicitly into the `dev`, unless you really know what you do (i.e. fixing very small issues). 
+In all other cases, please create **pull requests**:
 
 1. Push your local branch into the repo: `$ git pull`.
 2. On GitHub, navigate to the main page of the repository.
