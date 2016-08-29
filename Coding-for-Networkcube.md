@@ -2,6 +2,13 @@ This page is a documentation of strategies for developers contributing to networ
 
 ## Branches
 
+This repo contains three types of branches: 
+
+* `master`-branch: this is the public version running fine. Don't push changes to this branch ever. 
+* `dev`-branch: this branch contains the current working state for the next version. All changes must be integrate here. We push them to `master`, once they are fully tested and verified.
+* all other branches are considered feature-branches. If you want to do changes to the code, create your own feature branches and follow the instructions below.
+
+
 ## Making Changes
 
 For every change that you do:
