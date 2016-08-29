@@ -20,10 +20,12 @@ In your own feature-branches
 ## Making Changes
 
 For every change that you do:
-### 1. Create new branch
-Branch the `dev` branch, e.g. my-new-feature. 
 
-`$ git -b checkout my-new-feature`
+### 1. Create new branch
+Be sure you are in `dev` and branch the `dev` branch, e.g. my-new-feature. 
+    
+    $ git checkout dev
+    $ git -b checkout my-new-feature`
 
 ### 2. Make changes
 Work your changes while in `my-new-feature`.
