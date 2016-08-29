@@ -17,10 +17,10 @@ For every change that you do:
 
 5. Merge `my-new-feature` into the `dev` (not the `master` branch).
 
-    $ git checkout dev // switch back to dev;
-    $ git merge my-new-feature
+     $ git checkout dev // switch back to dev;
+     $ git merge my-new-feature
 
 6. Commit changes and push to the repo.
 
-    $ git commit -m 'new-feature integrated' -a
-    $ git push
+     $ git commit -m 'new-feature integrated' -a
+     $ git push
