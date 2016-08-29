@@ -8,6 +8,14 @@ This repo contains three types of branches:
 * `dev`-branch: this branch contains the current working state for the next version. All changes must be integrate here. We push them to `master`, once they are fully tested and verified.
 * all other branches are considered feature-branches. If you want to do changes to the code, create your own feature branches and follow the instructions below.
 
+## Feature branches
+
+In your own feature-branches
+
+* you are free to do what ever you want, (almost) no-one will care.
+* you **do not have** to push them to this repo
+* you can create a single branch `your-name` if you prefer this.
+* but please delete them whenever you don't need them anymore, i.e. when your changes are successfully merged into `dev`.
 
 ## Making Changes
 
