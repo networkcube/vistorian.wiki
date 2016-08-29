@@ -56,3 +56,5 @@ We will see your changes and will be able to authorize the changes, or request c
 
 More on pull requests: [https://help.github.com/articles/creating-a-pull-request`](https://help.github.com/articles/creating-a-pull-request/)
 
+### 6. Once your pull-request has been accepted, please update this wiki with the new features.
+
