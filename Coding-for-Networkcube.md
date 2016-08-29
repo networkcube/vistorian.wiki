@@ -38,14 +38,20 @@ Commit and push (if you want)  your changes to the `my-new-feature` branch.
 
 `$ git commit -m 'my-feature working' -a`
 
-### 5. Merge branch
-Merge `my-new-feature` into the `dev` (not the `master` branch).
+### 5. Create pull request
 
-     $ git checkout dev // switch back to dev;
-     $ git merge my-new-feature
+We advise you not to merge your changed explicitly into the `dev`, unless you really know what you do. 
+In all other cases, please create a pull request:
 
-### 6. Commit and push
-Commit changes and push to the repo.
+1. Push your local branch into the repo: `$ git pull`.
+2. On GitHub, navigate to the main page of the repository.
+3. In the "Branch" menu, choose the branch that contains your commits.
+4. To the right of the Branch menu, click New pull request.
+5. Use the base-branch dropdown menu to select the `dev` branch, 
+6. Use the compare branch drop-down menu to choose the topic branch you made your changes in.
+7. Type a title and description for your pull request.
+8. Click Create pull request.
 
-     $ git commit -m 'new-feature integrated' -a
-     $ git push
+We will see your changes and will be able to authorize the changes, or request changes/tests as we see that your changes may conflict with other parts of the code.
+
+
