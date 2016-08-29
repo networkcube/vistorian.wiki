@@ -126,6 +126,7 @@ More on classic iFrames [here](http://www.w3schools.com/html/html_iframe.asp).
 We provide additional resources for developers to use networkcube and create visualizations on top of it. 
 These resources are:
 
+* Coding strategies: [Coding for Networkcube](Coding for Networkcube)
 * How to [create visualizations](Creating Visualizations)
 * Querying your data via the [Query API](Query API)
 * Information on [Node and Link Schemas](Node and Link Schemas) and the internal data model
