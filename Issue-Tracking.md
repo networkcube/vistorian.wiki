@@ -9,7 +9,7 @@ If you find a bug or wish a new feature:
 2. If it already exists, see if the comments are corresponding to your issue. Comment if necessary.
 3. If no issue exists, create a new issue, as described below: 
 
-### Issue conventions
+### Issue naming conventions
 
 Start your issue with in which conceptual part of networkcube it happens. 
 
@@ -24,3 +24,10 @@ Start your issue with in which conceptual part of networkcube it happens.
 
 
 ## Fixing Issues
+
+If you have fixed an issue: 
+1. create a pull request: [Coding for Networkcube](Coding for Networkcube)
+2. Comment on the issue that is has been fixed with pull-request.
+3. Wait for the pull request to be accepted
+4. Verify the issue is properly fixed by testing
+5. Close the issue.
