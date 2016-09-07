@@ -58,8 +58,6 @@ var linkSchema = {id:0, source:1, target:2}
 ```
 creates two schemas assigning the **required** attributes for each type, node and link.
 
-Note that you **can** provide your data in this tables. However, you **can** also use networkcube's loader functions to parse a specific format into these table and schemas. More information in the [Importing Data section](Importing Data).
-
 You can add user-defined properties to any schema, e.g. an age to a node, or some other value to a link; just specify the attribute in the respective schema and make sure the table column is valid. The property will be added to the schema. To query user-defined properties use the `.attr(..)` function:
 
 ```typescript
