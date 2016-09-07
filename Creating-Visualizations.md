@@ -25,6 +25,16 @@ The main structure in networkcube is a `DynamicNetwork`, representing your netwo
         = networkcube.getDynamicGraph('sessionName', 'dataSetName');
 ```
 
+If `sessionName` and `dataSetName` are encoded in the URL as: 
+
+`session=ncube-test&datasetName=data1.csv`
+
+then, you can leave the parameters blank:
+
+```var network:networkcube:DynamicNetwork 
+        = networkcube.getDynamicGraph();
+```
+
 The second most basic data objects in networks are -- tata --
 
 * `Node` representing a node in your network. 
