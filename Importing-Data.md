@@ -19,8 +19,6 @@ var dataset = new networkcube.DataSet({
 });
 ```
 
-To learn more about node and link schemas as well as node and link tables, look [here](Node and Link Schemas).
-
 Once the `DataSet` object is obtained, it can be imported via: 
 
 ```typescript
