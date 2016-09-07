@@ -25,9 +25,9 @@ The main structure in networkcube is a `DynamicNetwork`, representing your netwo
         = networkcube.getDynamicGraph('sessionName', 'dataSetName');
 ```
 
-If `sessionName` and `dataSetName` are encoded in the URL as: 
+If `sessionName` and `dataSetName` are encoded in the URL using the following format: 
 
-`session=ncube-test&datasetName=data1.csv`
+`session=sessionName&datasetName=dataSetName`
 
 then, you can leave the parameters blank:
 
