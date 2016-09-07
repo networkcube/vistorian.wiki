@@ -67,9 +67,10 @@ Note that you **can** provide your data in this tables. However, you **can** als
 
 You can add user-defined properties to any schema, e.g. an age to a node, or some other value to a link; just specify the attribute in the respective schema and make sure the table column is valid. The property will be added to the schema. To query user-defined properties use the `.attr(..)` function:
 
+```typescript
     var network = networkcube.getDynamicNetwork();
     var myLinkProperty = network.link(0).attr('myPropertyName')
-
+```
 ## Node Schema
 
 * `id` (**required**) - Node ID. Must be unique, start with 0, and running.
