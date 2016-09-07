@@ -1,19 +1,15 @@
-This page lists functions for networkcube to load data. There are two main ways to load data: 
+This page lists functions to load data into networkcube. There are two main ways to load data:
+ 
 1. ''Manually'': you need to create node table, edge table, node schema, and link schema. This is explained at the section [Home](Home). 
-2. Through importers that can read a specific data format. For this, read on.
+2. Through __importers__ that can read a specific data format. For this, read on.
 
-All of the following methods require two parameters: 
-
-* `url` indicates the data file to load from. Since internally networkcube uses HTTP calls, the `url` source must be reachable via HTTP and can include server-side scripts, such as PHP.
-* `callback` returns a `networkcube.DataSet` objects that contains the formatted node and link tables. Usually, all that is necessary is the following.
-
-If data is loaded **other than by one of the automatic parsers**, the `DataSet` object can be created manually: 
+If data is loaded other than through one of the importers, the `DataSet` object must be created manually: 
 
 ```typescript
 var dataset = new networkcube.DataSet({
     name: 'myAwesomeNetwork',
-    nodeTable: [[]], // node table here
-    linkTable: [[]], // edge table here
+    nodeTable: [[..some data..]], // node table here
+    linkTable: [[..some data..]], // edge table here
     nodeSchema: {id:0, label:1}, // some node schema
     linkSchema: {id:0, source:1, target:2} // some link schema
 });
@@ -25,7 +21,7 @@ Once the `DataSet` object is obtained, it can be imported via:
     networkcube.importData(mySession, dataSet);
 ```
 
-Here's the snippet you may want to start from.
+Here's the snippet you can start from.
 
 ```typescript
     var linkSchema = {  source:0, 
@@ -41,11 +37,12 @@ Here's the snippet you may want to start from.
         networkcube.importData(session, dataset);
 
         // go on and visualize data, e.g. (see below for more information)
-        networkcube.openVisualizationWindow(mySession, visualizationURL, dataSet.name) {
+        networkcube.openVisualizationWindow(session, visualizationURL, dataSet.name) {
     }
 ```
 
 # Node and Link Schemas
+
 
 For data import, networkcube uses two tables: 
 
@@ -89,7 +86,15 @@ You can add user-defined properties to any schema, e.g. an age to a node, or som
 
 
 
-# Loader Functions
+# Importers
+
+Importers are pre-defined functions that convert a standard data format into the networkcube data format.
+
+Each of the following methods require two parameters: 
+
+* `url` indicates the data file to load from. Since internally networkcube uses HTTP calls, the `url` source must be reachable via HTTP and can include server-side scripts, such as PHP.
+* `callback` returns a `networkcube.DataSet` objects that contains the formatted node and link tables. Usually, all that is necessary is the following.
+
 
 ##  Load CSV table with one link per row
 
