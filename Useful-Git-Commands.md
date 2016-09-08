@@ -24,7 +24,7 @@ Delete local branch
 
 Then delete remote branch:
 
-`$ git push origin :[name_of_your_new_branch]`
+`git push origin --delete [name_of_your_new_branch]`
 
 More information: [https://github.com/Kunena/Kunena-Forum/wiki/Create-a-new-branch-with-git-and-manage-branches](https://github.com/Kunena/Kunena-Forum/wiki/Create-a-new-branch-with-git-and-manage-branches)
 
