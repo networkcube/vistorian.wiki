@@ -16,13 +16,13 @@ See all branches:
 
 Switch to branch: 
 
-`$ git checkout [name_of_your_new_branch]'
+`$ git checkout [name_of_your_new_branch]`
 
 Delete local branch
 
 `$ git branch -d [name_of_your_new_branch]`
 
-Delete remote branch:
+Then delete remote branch:
 
 `$ git push origin :[name_of_your_new_branch]`
 
