@@ -23,6 +23,7 @@ Start your issue with in which conceptual part of networkcube it happens.
 * `[browser]` for the browser widget
 * `[widget]` for issues related to widgets used across visualizations such as the time slider
 * `[webgl]` for issues related to webgl
+* `[security]` for issues related to web and data security
 
 
 ## Fixing Issues
@@ -34,3 +35,14 @@ If you have fixed an issue:
 3. Wait for the pull request to be accepted
 4. Verify the issue is properly fixed by testing
 5. Close the issue.
+
+## Labels
+
+You an assign labels to issues. Please try to stick the following guidelines: 
+
+* `bug`: a feature not working as expected.
+* `broken`: a feature not working at all (anymore)
+* `must-have feature`: a feature not yet implemented
+* `nice-to-have feature`: a feature considered for future implementation (switch to `must-have` or `improvement` if accepted for implementation)
+* `improvement`: an (minor) improvement of an implemented and working feature.
+* `question`: related to general questions.
