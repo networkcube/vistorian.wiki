@@ -188,6 +188,7 @@ The following functions are common to all queries in networkcube.
 * `.selected():ObjectQuery`
 * `.visible():ObjectQuery`
 * `.sort(attributeName:string)`
+* `.forEach(d:Object, i:number)`
 
 
 ### NodeQuery
