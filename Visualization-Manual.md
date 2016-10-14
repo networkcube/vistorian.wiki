@@ -6,9 +6,15 @@ A usual visualization consists of the 3 following parts:
 * **time slider**: allows filtering data according to time by moving the range slider (left and right handles)
 * **Visualization parameters**: adapting visual appearances in the visualization and provide general control
 
-For each visualization, we post the URL that can be used to embed this visualization into your project.
+Each visualization has a URL to embed this visualization into your project: 
+
+* **local url**: `networkcube/visualizations/<visualization-name>`
+* **global url**: `https://networkcube.github.io/networkcube/visualizations/<visualization-name>` 
+
+
 
 ## Node-Link Visualization
+
 
 ![Nodelink](https://networkcube.github.io/networkcube/figures/nodelink.png)
 
@@ -45,17 +51,44 @@ Node-link diagrams show nodes in the network as points (dots) and (multiple) rel
     * `Show All`: usually causes node label overlap
     * `Neighbors`: shows a node's neighbors' labels when hovered with the mouse.
 
-### Embed Visualization
-
-* **local url**: `networkcube/visualizations/nodelink`
-* **global url**: `https://networkcube.github.io/networkcube/visualizations/nodelink` 
-
-
 
 
 ## Matrix Visualization
 
 ![Nodelink](https://networkcube.github.io/networkcube/figures/matrix.png)
+
+Adjacency matrices (or simply _matrices_) are table representations of network. Nodes are represented both as rows and columns, connections are shown as marks in the corresponding cells at the intersection of row and column. Contrary to node-link representations, matrices do not suffer from visual clutter if the network is dense (i.e. contains many links). Matrices help you exploring dense networks that would look too cluttered with node-link diagrams.
+
+Node labels are shown for rows and columns. A small overview on the left shows the entire matrix and the currently visible part when panning and zooming.
+
+### Visual Encodings
+
+* **Squared cells = connections**: Squared cells indicate connections with a positive weight. If no connection weight is specified in the data, the default  weight is set to 1.
+
+* **Diamond cells = connections with negative weight**: e.g. to show negative correlation between brain regions.
+
+* **Split cells = multiple connections between nodes**: some squared matrix cells are split into vertical bars. This means that more than one connection exists between the two nodes represented by the row and column.
+
+* **Cell color = connection type**: Different colors mean different types of relation. A color legend is presented in the Browser (see below).
+
+### Interaction 
+
+* **Zoom** :mouse wheel
+* **Pan**: drag and drop on matrix
+* **Show connection weight**: hover cell
+
+
+### Parameters
+
+* `Label Ordering`: Defines the ordering of rows and columns
+    * `Alphanumerical`: by name
+    * `Reverse alphanumerical`: by name, reversed
+    * `Node degree`: according to number of connections, descending
+    * `similarity`: groups nodes with similar connectivity to reveal patterns in the matrix.
+
+
+ 
+
 
 ## Dynamic Ego Network Visualization
 
