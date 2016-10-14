@@ -1,5 +1,12 @@
 This page provides a manual for the visualizations currently available in networkcube. For explanations on how to create your own visualizations using networkcube, look [here](Creating Visualizations).
 
+A usual visualization consists of the 3 following parts: 
+
+* interactive visual representation (e.g. node-link diagram, map)
+* time slider: allows filtering data according to time by moving the range slider (left and right handles)
+* Visualization parameters: adapting visual appearances in the visualization and provide general control
+
+
 ## Node-Link Visualization
 
 ![Nodelink](https://networkcube.github.io/networkcube/figures/nodelink.png)
@@ -18,6 +25,9 @@ Node-link diagrams show nodes in the network as points (dots) and (multiple) rel
 
 **Line color = relation type:** Different colors mean different types of relation. A color legend is presented in the Browser (see below).
 
+###Visualization Parameters
+
+Visualization parameters
 
 
 ###Interaction
