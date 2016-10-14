@@ -29,14 +29,14 @@ Node-link diagrams show nodes in the network as points (dots) and (multiple) rel
 
 ###Visualization Parameters
 
-* Link Opacity: visual link transparency
-* Node Size: visual size of nodes
-* Edge Gap: the visual gap between multiple links between the same node pair.
-* Labeling: defines the strategy node labels are shown or hidden.   
-    * automatic: node labels are shown for most important nodes only. Adapts with zoom level.
-    * Hide All: no labels shown
-    * Show All: usually causes node label overlap
-    * Neighbors: shows a node's neighbors' labels when hovered with the mouse.
+* `Link Opacity`: visual link transparency
+* `Node Size`: visual size of nodes
+* `Edge Gap`: the visual gap between multiple links between the same node pair.
+* `Labeling`: defines the strategy node labels are shown or hidden.   
+    * `automatic`: node labels are shown for most important nodes only. Adapts with zoom level.
+    * `Hide All`: no labels shown
+    * `Show All`: usually causes node label overlap
+    * `Neighbors`: shows a node's neighbors' labels when hovered with the mouse.
 
 ###Interaction
 
