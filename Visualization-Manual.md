@@ -4,15 +4,13 @@ This page provides a manual for the visualizations currently available in networ
 
 ![Nodelink](https://networkcube.github.io/networkcube/figures/nodelink.png)
 
-**local url**: `networkcube/visualizations/nodelink`
-**global url**: `https://networkcube.github.io/networkcube/visualizations/nodelink` 
-
 ###Visual Encodings
 
-**Layout:** The node-link diagram uses the simple default [force-directed layout](http://en.wikipedia.org/wiki/Force-directed_graph_drawing), implemented in [D3](http://bl.ocks.org/mbostock/4062045). Nodes with many common neighbors are drawn closer to each other, while nodes with few connections are drawn at the periphery of the layout.
+**Layout = Connectivity:** The node-link diagram uses the simple default [force-directed layout](http://en.wikipedia.org/wiki/Force-directed_graph_drawing), implemented in [D3](http://bl.ocks.org/mbostock/4062045). Nodes with many common neighbors are drawn closer to each other, while nodes with few connections are drawn at the periphery of the layout.
 
-**Node size:** Larger nodes indicate nodes with more connections, smaller nodes have less connections ([node degree]http://mathworld.wolfram.com/VertexDegree.html))
+**Node size = Number of connections:** Larger nodes indicate nodes with more connections, smaller nodes have less connections ([node degree]http://mathworld.wolfram.com/VertexDegree.html))
 
+**Multipe:**
 ###Interaction
 
 * **Zoom:** Move mouse wheel (or use the specific zooming gesture on your device)
@@ -20,6 +18,13 @@ This page provides a manual for the visualizations currently available in networ
 * **Show node label** by hovering over a node
 * **Fix or hide the node label** by clicking on the node
 * **Hide/show relation type** by clicking onto the colored circle in the legend. The circle is filled if relations of that type are shown in the visualization and empty (white) when the relations of this type are not shown.
+
+
+### Embed Visualization
+
+
+**local url**: `networkcube/visualizations/nodelink`
+**global url**: `https://networkcube.github.io/networkcube/visualizations/nodelink` 
 
 
 
