@@ -59,7 +59,9 @@ Node-link diagrams show nodes in the network as points (dots) and (multiple) rel
 
 Adjacency matrices (or simply _matrices_) are table representations of network. Nodes are represented both as rows and columns, connections are shown as marks in the corresponding cells at the intersection of row and column. Contrary to node-link representations, matrices do not suffer from visual clutter if the network is dense (i.e. contains many links). Matrices help you exploring dense networks that would look too cluttered with node-link diagrams.
 
-Node labels are shown for rows and columns. A small overview on the left shows the entire matrix and the currently visible part when panning and zooming.
+The above picture shows a cluster of connections of the same type (red). The first row in the matrix, featuring cells of different types (colors), indicates a highly connected node.
+
+Node labels are shown for rows and columns. A small overview on the left shows the entire matrix and the currently visible part when panning and zooming. 
 
 ### Visual Encodings
 
