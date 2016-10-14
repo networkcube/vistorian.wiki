@@ -2,6 +2,8 @@ This page provides a manual for the visualizations currently available in networ
 
 ## Node-Link Visualization
 
+![Nodelink](https://networkcube.github.io/networkcube/figures/nodelink.png)
+
 **local url**: `networkcube/visualizations/nodelink`
 **global url**: `https://networkcube.github.io/networkcube/visualizations/nodelink` 
 
