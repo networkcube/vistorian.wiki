@@ -2,9 +2,9 @@ This page provides a manual for the visualizations currently available in networ
 
 A usual visualization consists of the 3 following parts: 
 
-* interactive visual representation (e.g. node-link diagram, map)
-* time slider: allows filtering data according to time by moving the range slider (left and right handles)
-* Visualization parameters: adapting visual appearances in the visualization and provide general control
+* **interactive visual representation**, e.g. node-link diagram, map
+* **time slider**: allows filtering data according to time by moving the range slider (left and right handles)
+* **Visualization parameters**: adapting visual appearances in the visualization and provide general control
 
 
 Below we explain each visualization individually.
