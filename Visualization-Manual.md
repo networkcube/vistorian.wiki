@@ -7,7 +7,6 @@ A usual visualization consists of the 3 following parts:
 * **Visualization parameters**: adapting visual appearances in the visualization and provide general control
 
 
-Below we explain each visualization individually.
 
 ## Node-Link Visualization
 
