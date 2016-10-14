@@ -1,4 +1,4 @@
-This page reads like a manual for the visualizations currently available in networkcube. For explanations on how to create your own visualizations using networkcube, look [here](Creating Visualizations).
+This page provides a manual for the visualizations currently available in networkcube. For explanations on how to create your own visualizations using networkcube, look [here](Creating Visualizations).
 
 ## Node-Link Visualization
 
