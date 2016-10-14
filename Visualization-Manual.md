@@ -4,13 +4,22 @@ This page provides a manual for the visualizations currently available in networ
 
 ![Nodelink](https://networkcube.github.io/networkcube/figures/nodelink.png)
 
+Node-link diagrams show nodes in the network as points (dots) and (multiple) relations between nodes as straight lines. Moving the time slider on the top of the visualization filters links between nodes according to their presence in time.
+
 ###Visual Encodings
 
 **Layout = Connectivity:** The node-link diagram uses the simple default [force-directed layout](http://en.wikipedia.org/wiki/Force-directed_graph_drawing), implemented in [D3](http://bl.ocks.org/mbostock/4062045). Nodes with many common neighbors are drawn closer to each other, while nodes with few connections are drawn at the periphery of the layout.
 
 **Node size = Number of connections:** Larger nodes indicate nodes with more connections, smaller nodes have less connections ([node degree]http://mathworld.wolfram.com/VertexDegree.html))
 
-**Multipe:**
+**Multiple lines = multiple relations:** Multiple straight lines between two nodes indicate multiple links, e.g. different letters or different types of relationships. 
+
+**Line thickness = relation weight:** lines of different thickness indicate relations of different strength (or weight). 
+
+**Line color = relation type:** Different colors mean different types of relation. A color legend is presented in the Browser (see below).
+
+
+
 ###Interaction
 
 * **Zoom:** Move mouse wheel (or use the specific zooming gesture on your device)
