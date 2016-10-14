@@ -13,7 +13,7 @@ Each visualization has a URL to embed this visualization into your project:
 
 
 
-## Node-Link Visualization
+## Node-Link Visualization (Nodelink)
 
 
 ![Nodelink](https://networkcube.github.io/networkcube/figures/nodelink.png)
@@ -53,7 +53,7 @@ Node-link diagrams show nodes in the network as points (dots) and (multiple) rel
 
 
 
-## Matrix Visualization
+## Matrix Visualization (Matrix)
 
 ![Nodelink](https://networkcube.github.io/networkcube/figures/matrix.png)
 
