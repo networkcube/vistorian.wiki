@@ -6,7 +6,7 @@ A usual visualization consists of the 3 following parts:
 * **time slider**: allows filtering data according to time by moving the range slider (left and right handles)
 * **Visualization parameters**: adapting visual appearances in the visualization and provide general control
 
-
+For each visualization, we post the URL that can be used to embed this visualization into your project.
 
 ## Node-Link Visualization
 
@@ -46,7 +46,6 @@ Node-link diagrams show nodes in the network as points (dots) and (multiple) rel
     * `Neighbors`: shows a node's neighbors' labels when hovered with the mouse.
 
 ### Embed Visualization
-
 
 **local url**: `networkcube/visualizations/nodelink`
 **global url**: `https://networkcube.github.io/networkcube/visualizations/nodelink` 
