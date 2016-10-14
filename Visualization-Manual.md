@@ -26,11 +26,16 @@ This page provides a manual for the visualizations currently available in networ
 
 ## Matrix Visualization
 
+![Nodelink](https://networkcube.github.io/networkcube/figures/matrix.png)
 
 ## Dynamic Ego Network Visualization
 
+![Nodelink](https://networkcube.github.io/networkcube/figures/ego.png)
+
 
 ## GeoMap Visualization
+
+![Nodelink](https://networkcube.github.io/networkcube/figures/map.png)
 
 
 ## LinkWave Visualization
@@ -42,5 +47,8 @@ This page provides a manual for the visualizations currently available in networ
 ## 3D-Brain  Visualization
 
 ## Bookmark Browser
+
+![Nodelink](https://networkcube.github.io/networkcube/figures/browser.png)
+
 
 **url**: `networkcube/visualizations/bookmarkbrowser`
