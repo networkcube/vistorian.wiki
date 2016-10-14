@@ -47,8 +47,8 @@ Node-link diagrams show nodes in the network as points (dots) and (multiple) rel
 
 ### Embed Visualization
 
-**local url**: `networkcube/visualizations/nodelink`
-**global url**: `https://networkcube.github.io/networkcube/visualizations/nodelink` 
+* **local url**: `networkcube/visualizations/nodelink`
+* **global url**: `https://networkcube.github.io/networkcube/visualizations/nodelink` 
 
 
 
