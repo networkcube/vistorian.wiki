@@ -12,8 +12,7 @@ Each visualization has a URL to embed this visualization into your project:
 * **global url**: `https://networkcube.github.io/networkcube/visualizations/<visualization-name>` 
 
 
-
-## Node-Link Visualization (Nodelink)
+## Node-Link Visualization (_Nodelink_)
 
 
 ![Nodelink](https://networkcube.github.io/networkcube/figures/nodelink.png)
@@ -53,7 +52,7 @@ Node-link diagrams show nodes in the network as points (dots) and (multiple) rel
 
 
 
-## Matrix Visualization (Matrix)
+## Matrix Visualization (_Matrix_)
 
 ![Nodelink](https://networkcube.github.io/networkcube/figures/matrix.png)
 
@@ -87,12 +86,10 @@ Node labels are shown for rows and columns. A small overview on the left shows t
     * `Reverse alphanumerical`: by name, reversed
     * `Node degree`: according to number of connections, descending
     * `similarity`: groups nodes with similar connectivity to reveal patterns in the matrix.
-
-
  
 
 
-## Dynamic Ego Network Visualization (dynamicego)
+## Dynamic Ego Network Visualization (_Dynamicego_)
 
 ![Nodelink](https://networkcube.github.io/networkcube/figures/ego.png)
 
@@ -105,13 +102,21 @@ Clicking a node label sets this node the current _ego_ node and removes all node
 
 **Arc colors**: Different colors mean different types of relation. A color legend is presented in the Browser (see below).
 
+**Numbers in brackets at node labels**: Node degree (number of connections).
+
 ### Interaction 
 
-* **Set ego node**.
+* **Set ego node**: click node label. Clicking the _ego_ node label twice brings in all previously removed nodes.
+* **Scroll**: rotate mouse wheel 
 
-## GeoMap Visualization
+
+## GeoMap Visualization (_Map_)
 
 ![Nodelink](https://networkcube.github.io/networkcube/figures/map.png)
+
+The map visualization shows a dynamic network with nodes having geographic node positions. This requires that nodes have geographic coordinates associated with in the data model. The visual encoding is otherwise the same as in the [node link visualization](#nodelink). 
+
+Nodes without any geographic position will be placed ad the some position elsewhere on the map. 
 
 
 ## LinkWave Visualization
