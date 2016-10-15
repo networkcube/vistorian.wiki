@@ -92,10 +92,22 @@ Node labels are shown for rows and columns. A small overview on the left shows t
  
 
 
-## Dynamic Ego Network Visualization
+## Dynamic Ego Network Visualization (dynamicego)
 
 ![Nodelink](https://networkcube.github.io/networkcube/figures/ego.png)
 
+An dynamic ego network shows a node in a network (_ego_) and its immediate neighbors (_alters_), as well as connections between the alters. A dynamic ego network shows these connections over time. The above pictures shows a timeline running from left to right. Rows represent the nodes in the network and arcs represent connections between them. Adapting the time slider on the top of the visualization adapts the time range visible in the visualization.
+
+Clicking a node label sets this node the current _ego_ node and removes all nodes from the visualization that are not connected to the _ego_ node. 
+
+
+### Visual Encoding
+
+**Arc colors**: Different colors mean different types of relation. A color legend is presented in the Browser (see below).
+
+### Interaction 
+
+* **Set ego node**.
 
 ## GeoMap Visualization
 
