@@ -114,9 +114,21 @@ Clicking a node label sets this node the current _ego_ node and removes all node
 
 ![Nodelink](https://networkcube.github.io/networkcube/figures/map.png)
 
-The map visualization shows a dynamic network with nodes having geographic node positions. This requires that nodes have geographic coordinates associated with in the data model. The visual encoding is otherwise the same as in the [node link visualization](#nodelink). 
+The map visualization shows a dynamic network with nodes having geographic node positions. This requires that nodes have geographic coordinates associated with them in the data model. Every dot-node on the map represents a position of an actual node in the network. In other words, for every geographical position that one node occupies during its lifetime, there is one node rendered on the map. Hovering a node on the map, shows all the nodes belonging to the same node in the network. For example, if a person in a social network moves between _three_ different positions over time, there will be _three_ nodes rendered on the map and highlighted if one of them is hovered. 
 
-Nodes without any geographic position will be placed ad the some position elsewhere on the map. 
+All locations that are occupied by some node over time, are rendered as black transparent squares. Hovering, reveals the location's name as well as the names of the present nodes. 
+
+Nodes without any geographic position (_free nodes_) will be placed as close as possible to all their connected neighbors. Free nodes are rendered transparent, which can be adjusted using the corresponding slider on the top of the map visualization.
+
+One common problem with geographic positions is, that multiple nodes are present at the same location. The map visualization allows to specify an offset between these nodes (slider on the top of the visualization) that nodes at the same geographical position slightly apart. 
+
+The visual encoding of the network is otherwise the same as for the [node link visualization](#nodelink). 
+
+
+### Visual encodings
+
+* **Node Transparency**: Transparent nodes are _free_, i.e. they do not have geographic positions associated with them.
+
 
 
 ## LinkWave Visualization
