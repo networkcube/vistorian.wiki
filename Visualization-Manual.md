@@ -133,7 +133,11 @@ The visual encoding of the network is otherwise the same as for the [node link v
 
 * **Node Transparency**: Transparent nodes are _free_, i.e. they do not have geographic positions associated with them.
 
-## Bookmark Browser
+## Browser
+
+If you have multiple types of links, the browser contains a legend for each type of link. You can hide and recolor links. 
+
+The browser has also a search option.
 
 ![Nodelink](https://networkcube.github.io/networkcube/figures/browser.png)
 
