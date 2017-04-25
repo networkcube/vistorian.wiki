@@ -1,4 +1,77 @@
-This page is a documentation of strategies and techniques for developers who want to contribute to networkcube. Please read this page carefully before starting to make any changes. In doubt, contact benj.bach@gmail.com
+# In a Nutshell
+
+Networkcube stores data in your browser's local storage. The general data structure is dynamic multi variate network with nodes, links, node locations, times, and node pairs. Those entities exist as proper data objects that have attributes associated to them. A visualization is stand-alone website that manages data via networkcube; importing and querying. Networkcube handles messages between views automatically and provides some built-in and ready-to-use visualizations already.
+
+Networkcube is written in [TypeScript](https://www.typescriptlang.org). [Information on TypeScript and other coding resources is found here](TypeScript and Coding Resources) 
+
+# Code structure
+Networkcube contains the following directories: 
+
+* `core` contains the core functionalities
+* `debug` contains features for debugging and automatic testing
+* `icons` contains graphics used in the visualizations
+* `visualizations` contains the build-in visualizations
+
+
+## Core 
+
+The `core` directory contains the final `networkcube.js` file, which results from a set of .ts files compiled together. 
+See below.
+
+### core/classes
+
+Each .ts file in this directory encapsulates some networkcube-specific logic. All classes are eventually compiled in to the single `networkcube.js` file. The methods and classes defined in the following files are all accessed through
+
+```typescript
+networkcube.methodName(params)
+```
+
+* `analytics.ts` provides analytical means for calculating metrics on your network
+* `colors.ts` contains some pre-defined color schemes 
+* `datamanager.ts` manages the data storage in local storage
+* `dynamicgraph.ts` contains the in-memory data structures of the network
+* `importers.ts` contains methods for loading data formats into networkcube's `DataSet` objects.
+* `main.ts` provides some high-level methods such as creating visualizations and importing data.
+* `messenger.ts` contains methods for sending and managing messages between windows
+* `motifs.ts` contains methods related to finding and matching graph motifs in the network (w.i.p.)
+* `ordering.ts` contains methods and variables to optimze a linear ordering of data elements.
+* `queries.ts` contains methods for querying nodes, links, etc.. and their attributes on the network
+* `search.ts` provides search functionality
+* `utils.ts` provides util methods.
+
+### core/fonts
+
+Contains fonts used by webgl.
+
+### core/helper
+
+Contains helper classes that should be detached from the project later.
+
+### core/lib
+
+Contains libraries used by the networkcube, e.g. jQuery, d3, thee.js, etc..
+
+### core/scripts
+
+Contains typescript definition files for the external libraries just mentioned.
+
+## DynamicNetwork Class
+
+_coming soon_
+
+
+
+# Visualizations
+
+This directory contains a sub-directory for every built-in visualization. 
+
+Information on how to [create a visualization is found here](Creating Visualizations). Information on how to [use visualizations is found here](Visualization Manual).
+
+
+
+# Coding Strategies
+
+Below is a documentation of strategies and techniques for developers who want to contribute to networkcube. Please read this page carefully before starting to make any changes. In doubt, contact benj.bach@gmail.com
 
 ## Issues
 
