@@ -1,3 +1,5 @@
+Widget are smaller reusable UI components.
+
 ### Slider
 
 Create a simple interactive slider without labels. 
