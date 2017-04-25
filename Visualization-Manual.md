@@ -129,16 +129,6 @@ The visual encoding of the network is otherwise the same as for the [node link v
 
 * **Node Transparency**: Transparent nodes are _free_, i.e. they do not have geographic positions associated with them.
 
-
-
-## LinkWave Visualization
-
-
-## Node-Link Visualization
-
-
-## 3D-Brain  Visualization
-
 ## Bookmark Browser
 
 ![Nodelink](https://networkcube.github.io/networkcube/figures/browser.png)
