@@ -2,7 +2,7 @@
 
 Networkcube stores data in your browser's local storage. The general data structure is dynamic multi variate network with nodes, links, node locations, times, and node pairs. Those entities exist as proper data objects that have attributes associated to them. A visualization is stand-alone website that manages data via networkcube; importing and querying. Networkcube handles messages between views automatically and provides some built-in and ready-to-use visualizations already.
 
-Networkcube is written in [TypeScript](https://www.typescriptlang.org). [Information on TypeScript and other coding resources is found here](TypeScript and Coding Resources) 
+Networkcube is written in TypeScript (https://www.typescriptlang.org). 
 
 # Code structure
 Networkcube contains the following directories: 
@@ -65,7 +65,7 @@ _coming soon_
 
 This directory contains a sub-directory for every built-in visualization. 
 
-Information on how to [create a visualization is found here](Creating Visualizations). Information on how to [use visualizations is found here](Visualization Manual).
+Information on how to [create a visualization is found here](Creating-Visualizations). Information on how to [use visualizations is found here](Visualization-Manual).
 
 
 
@@ -75,7 +75,7 @@ Below is a documentation of strategies and techniques for developers who want to
 
 ## Issues
 
-If you fix a bug or implement a feature, please close the corresponding issue in the issue tracker. For how to create and mange issues, please see here: [Issue tracking](Issue Tracking)
+If you fix a bug or implement a feature, please close the corresponding issue in the issue tracker. For how to create and mange issues, please see here: [Issue tracking](Issue-Tracking)
 
 ## Branches
 
