@@ -43,7 +43,7 @@ You provide a node table with each row representing one node and its attributes.
 
 To specify attributes on both nodes and links, you need to supply both node and link tables together with their respective schemas. 
 
-More information on node and link schemas [here](Node and Link Schemas).
+More information on node and link schemas [here](Node-and-Link-Schemas).
 
 ### Import Data
 
@@ -78,7 +78,7 @@ function importAndVisualize(dataset){
 
 ## 3. Call Visualizations
 
-We currently provide four [ready-to-use visualizations](Visualization Manual) with networkcube. Each of them can be created in its own window, in a new tab, within an iFrame, or as tabs within the same webpage. On user interaction (e.g. mouse over node) networkcube propagates messages to all views in the same session and visualizations can update accordingly. For networkcube to send messages between visualizations, it does **not** matter: 
+We currently provide four [ready-to-use visualizations](Visualization-Manual) with networkcube. Each of them can be created in its own window, in a new tab, within an iFrame, or as tabs within the same webpage. On user interaction (e.g. mouse over node) networkcube propagates messages to all views in the same session and visualizations can update accordingly. For networkcube to send messages between visualizations, it does **not** matter: 
 
 * where a visualization is loaded from (your personal server or any other url), nor
 * where your visualization is displayed: window, tab, iFrame, or tab stack.  
@@ -147,12 +147,12 @@ More on how to use iFrames [here](http://www.w3schools.com/html/html_iframe.asp)
 We provide additional resources for developers to use networkcube and create visualizations on top of it. 
 These resources are:
 
-* Coding strategies: [Coding for Networkcube](Coding for Networkcube)
-* How to [create visualizations](Creating Visualizations)
-* Querying your data via the [Query API](Query API)
-* Information on [Node and Link Schemas](Node and Link Schemas) and the internal data model
-* A [wrapper for WebGL](D3 WebGL wrapper)
-* [Interface Widgets](Widget API)
+* Coding strategies: [Coding for Networkcube](Coding-for-Networkcube)
+* How to [create visualizations](Creating-Visualizations)
+* Querying your data via the [Query API](Query-API)
+* Information on [Node and Link Schemas](Node-and-Link-Schemas) and the internal data model
+* A [wrapper for WebGL](D3-WebGL-wrapper)
+* [Interface Widgets](Widget-API)
 
 Pages **not linked above** are work in progress. Let us know if you are interested in contributing or want to work on your own distribution of networkcube.
 
