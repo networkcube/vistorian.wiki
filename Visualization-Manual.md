@@ -23,7 +23,7 @@ Here are URLs to the current visualizations:
 
 Node-link diagrams show nodes in the network as points (dots) and (multiple) relations between nodes as straight lines. Moving the time slider on the top of the visualization filters links between nodes according to their presence in time.
 
-###Visual Encodings
+### Visual Encodings
 
 **Layout = Connectivity:** The node-link diagram uses the simple default [force-directed layout](http://en.wikipedia.org/wiki/Force-directed_graph_drawing), implemented in [D3](http://bl.ocks.org/mbostock/4062045). Nodes with many common neighbors are drawn closer to each other, while nodes with few connections are drawn at the periphery of the layout.
 
@@ -35,7 +35,7 @@ Node-link diagrams show nodes in the network as points (dots) and (multiple) rel
 
 **Line color = relation type:** Different colors mean different types of relation. A color legend is presented in the Browser (see below).
 
-###Interaction
+### Interaction
 
 * **Zoom:** Move mouse wheel (or use the specific zooming gesture on your device)
 * **Pan:** Drag on the empty plane with the mouse
@@ -43,7 +43,7 @@ Node-link diagrams show nodes in the network as points (dots) and (multiple) rel
 * **Fix or hide the node label** by clicking on the node
 * **Hide/show relation type** by clicking onto the colored circle in the legend. The circle is filled if relations of that type are shown in the visualization and empty (white) when the relations of this type are not shown.
 
-###Visualization Parameters
+### Visualization Parameters
 
 * `Link Opacity`: visual link transparency
 * `Node Size`: visual size of nodes
