@@ -11,6 +11,13 @@ Each visualization has a URL to embed this visualization into your project:
 * **local url**: `networkcube/visualizations/<visualization-name>`
 * **global url**: `https://networkcube.github.io/networkcube/visualizations/<visualization-name>` 
 
+Here are URLs to the current visualizations: 
+
+* Node-link: `https://networkcube.github.io/networkcube/visualizations/nodelink`
+* Matrix: `https://networkcube.github.io/networkcube/visualizations/matrix`
+* Dynamic ego network: `https://networkcube.github.io/networkcube/visualizations/dynamicego`
+* Map: `https://networkcube.github.io/networkcube/visualizations/map`
+* Browser: `https://networkcube.github.io/networkcube/visualizations/bookmarkbrowser`
 
 ## Node-Link Visualization (_Nodelink_)
 
