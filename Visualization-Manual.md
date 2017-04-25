@@ -6,10 +6,7 @@ A usual visualization consists of the 3 following parts:
 * **time slider**: allows filtering data according to time by moving the range slider (left and right handles)
 * **Visualization parameters**: adapting visual appearances in the visualization and provide general control
 
-Each visualization has a URL to embed this visualization into your project: 
-
-* **local url**: `networkcube/visualizations/<visualization-name>`
-* **global url**: `https://networkcube.github.io/networkcube/visualizations/<visualization-name>` 
+Each visualization has a URL to embed this visualization into your project `https://networkcube.github.io/networkcube/visualizations/<visualization-name>` 
 
 Here are URLs to the current visualizations: 
 
