@@ -22,7 +22,7 @@ The main structure in networkcube is a `DynamicNetwork`, representing your netwo
 
 ```typescript
     var network:networkcube:DynamicNetwork 
-        = networkcube.getDynamicGraph('sessionName', 'dataSetName');
+        = networkcube.getDynamicGraph('dataSetName','sessionName');
 ```
 
 If `sessionName` and `dataSetName` are encoded in the URL using the following format: 
