@@ -88,6 +88,20 @@ If you have encoded `sessionName` and `dataSetName` in the URL (`?session=sessio
     
     var dgraph = networkcube.getDynamicGraph();
    
+Listener types are
+
+* 'highlight'
+* 'selection'
+* 'timeRange'
+* 'createSelection'
+* 'deleteSelection'
+* 'setCurrentSelectionId'
+* 'setSelectionColor'
+* 'selectionColoring'
+* 'selectionFilter'
+* 'selectionPriority'
+* 'searchResult'
+* 'stateCaptured'
 
 ## Architecture Remarks
 
