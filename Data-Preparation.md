@@ -1,0 +1,162 @@
+Networkcube imports data through simple 'csv' (_c_omma _s_eparated _v_alues, https://en.wikipedia.org/wiki/Comma-separated_values) files.
+
+
+Your data must be in the right format in order to be interpreted by the Vistorian (yes, it's really just a machine). Since there are plenty of possible data formats (and yes, we're just humans), we require you to format your data into Vistorian's format.
+</p>
+
+<h3>Data Tables</h3>
+
+
+<p>The Vistorian requires you to have your data stored in <b>tables</b>. In each table
+<ol>
+<li>The <b>first row</b> contains the table header</li>
+<li>a <b>row</b> corresponds to a <b>data element</b> (e.g. a link in a network, a person on a map, etc...)</li>
+<li>a <b>column</b> indicates an <b>attribute</b> onto these data elements (e.g. age, strenght of connection, etc..).</li>
+</ol>
+</p>
+
+<p>To reduce problems, we advice you to have a look at the <a href="#visus">individual schemas</a> required for each visualization, <b>before</b> creating, formatting and uploading your data table(s). The schema tells your which information the columns in your data table must contain. If you make sure that your table(s) look as similar as the schema tables for the visualization you want to create, you save yourself a lot of trouble. However we know that your jobs is at least as hard as ours and that you have more important things to do than bothering about table formats.</p>
+</p>
+
+<p>The below example describes a simple letter correspondance network between three persons:
+
+<table class="example">
+<tr><th>Sender</th><th>Receiver</th><th>Number of letters</th></tr>
+<tr><td>Shakespeare</td><td>Balzac</td><td>2</td></tr>
+<tr><td>Aristotle</td><td>Shakespeare</td><td>10</td></tr>
+<tr><td>Balzac</td><td>Nietze</td><td>6</td></tr>
+</table>
+</p>
+
+<p>Each table must be <b>formatted</b> in <a href="http://en.wikipedia.org/wiki/UTF-8">UTF-8</a> formatted <a href="http://en.wikipedia.org/wiki/Comma-separated_values">.csv</a> format (comma separated values) and should have the extension <b>.csv</b>. The above table looks the following in .csv format:
+ 
+<pre>
+Sender,	Receiver, Number of letters
+Shakespeare, Balzac, 2
+Aristotle, Shakespeare, 10
+Balzac, Aristotle, 6
+</pre>
+
+Other common formats are <a href="http://en.wikipedia.org/wiki/Tab-separated_values">.tsv</a> and excel tables. You can use Excel or Google spead sheets to convert your data into csv. You can use <a href="http://csvlint.io/">CSV Lint</a> to check whether you data is in the right format.</p>
+
+<p>You can upload multiple files into Vistorian, but for now, all the information necessary for the same visualization must be contained in one file. After uploading, each file is shown as an individual table.
+</p>
+
+
+
+<h3>Data Schemas</h3>
+
+<p>There are three different ways you can organize your network into tables, depending on the type of data and what you prefer for readability. </p> 
+
+<h4 id="datascheme_simple">The Simple: Single Relation table</h4>
+<p>The above example shows a simple table that is sufficient to create a network. All you need is a single table where each row describes one relation in the network:</p>
+
+<pre>
+Relations (Node1ID, Node2ID, (Relation Strength), (Relation Type), (Date), (Directed))
+</pre>
+
+<p>The <b>Relation table</b> contains one row for every relation in the data, e.g. a friendship, a letter correspondance, etc. The first two columns are mandatory and specify the source and target node of the relation. The other attributes are optional. </p>
+
+<ul class="bulletlist">
+<li><b>Node 1 and 2:</b> Nodes in your network. Connections are created from elements in column <i>Node 1</i> to element in column <i>Node 2</i>. for each element in one of those two columns, the visualization creates a circle. For the network visualization, only those two attributes are required. You can specify multiple columns with <i>Node 2</i>, which means that a connection will be created to the entry in <i>Node 1</i> of that row, but not between the elements in the two <i>Node 2</i> fields. 
+<li><b>Relation stength (optional):</b> If a relation strength is specified, the thickness of links in the node-link diagram is proportional to the values in the specified column.</li>
+<li><b>Relation Type (optional):</b> If a relation type is specified for a node pair, links in the node-link diagram are colored according to the values in the specified colum. A legend shows which colors correspond to which relation types.</li>
+<li><b>Date (optional):</b> If a date is associated with a connection, a time slider is shown in the visualization that allows you to specify which connections are visible, i.e. for which time periods you want to see connections. Dates must be formatted as follows:
+<table class="pattern" id="dateformat">
+<thead>
+<tr>
+<th>Input</th>
+<th>Example</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>YYYY</code></td>
+<td><code>2014</code></td>
+<td>4 or 2 digit year</td>
+</tr>
+<tr>
+<td><code>YY</code></td>
+<td><code>14</code></td>
+<td>2 digit year</td>
+</tr>
+<tr>
+<td><code>Y</code></td>
+<td><code>-25</code></td>
+<td>Year with any number of digits and sign</td>
+</tr>
+<tr>
+<td><code>Q</code></td>
+<td><code>1..4</code></td>
+<td>Quarter of year. Sets month to first month in quarter.</td>
+</tr>
+<tr>
+<td><code>M MM</code></td>
+<td><code>1..12</code></td>
+<td>Month number</td>
+</tr>
+<tr>
+<td><code>MMM MMMM</code></td>
+<td><code>Jan..December</code></td>
+<td>Month name in locale set by <code>moment.locale()</code></td>
+</tr>
+<tr>
+<td><code>D DD</code></td>
+<td><code>1..31</code></td>
+<td>Day of month</td>
+</tr>
+<tr>
+<td><code>Do</code></td>
+<td><code>1st..31st</code></td>
+<td>Day of month with ordinal</td>
+</tr>
+<tr>
+<td><code>DDD DDDD</code></td>
+<td><code>1..365</code></td>
+<td>Day of year</td>
+</tr>
+<tr>
+<td><code>X</code></td>
+<td><code>1410715640.579</code></td>
+<td>Unix timestamp</td>
+</tr>
+<tr>
+<td><code>x</code></td>
+<td><code>1410715640579</code></td>
+<td>Unix ms timestamp</td>
+</tr>
+</tbody>
+</table></li>
+</ul>
+
+<p>If you chose this format, you can specify attributes (weight, time, etc.) on your relations, but you <i>can't</i> specify attributes on the nodes (e.g. age, location, etc). </p>
+
+<h4 id="datascheme_powerful">The Powerful: Node and Relation tables</h4>
+<p>This format allows you to specify attributes on both relations (e.g. weight, data) <i>and</i> nodes (e.g. age, location), but is slighly more complex than the previous schema because it requires you to have two tables:</p>
+
+<pre>
+Relations (NodeID_1, NodeID_2, (Weight), (Type), (Date), (IsDirected))
+</pre>
+<pre>
+Nodes (NodeID, (Node Label), (Size),)
+</pre>
+
+<p>The <b>Relation table</b> is the same as for the simple schema and specifies the relations in your network plus its attributes. The <b>Node table</b> contains one row for every node in the network. The first column defines the node ID that appears in the <b>Relation table</b>. If a node label is spefied, this label is shown in the visualization instead of the ID.</p>
+
+<h4 id="datascheme_lazy">The Lazy: Single Node Table</h4>
+
+<p>Some data sets, e.g. genealogical data, assign the same type of relations to all nodes (e.g. mother, father). In this case, a single table is sufficient that specifies each node as row and assigns other nodes as attributes: </p>
+
+<pre>
+Nodes (NodeID, (Node Label), (Node2)*)
+</pre>
+
+<ul class="bulletlist">
+<li><b>NodeID:</b> ID of the node in this row.</li>
+<li><b>Node Label:</b> Shown as node label in the visualization if specified.</li>
+<li><b>NodeID_2:</b> There can be as many columns as you wish, each one specifying one relation with its node. The column header (<i>Node2</i>) hereby specifies the name of the relation (e.g. mother, father).</li>
+</ul>
+
+<p>Note that with a single node table, you cannot specify any attributes for the relations, such as strengh or dates.</p>
+
