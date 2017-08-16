@@ -1,23 +1,18 @@
-Networkcube imports data through simple 'csv' (_c_omma _s_eparated _v_alues, https://en.wikipedia.org/wiki/Comma-separated_values) files.
+Networkcube imports data, formatted in tables and store in `csv` (**c**omma **s**eparated **v**alues, https://en.wikipedia.org/wiki/Comma-separated_values) files. You can export `csv`-files from MS Excel, Apple's Numbers (File -> Export to -> CSV) as well as from google spreadsheets (File -> Download as -> Comma-separated values). The following explains what information you need in your tables.
+
+# Data Tables
+
+In order to represent a network, Networkcube knows 2 types of tables: a **node table** and an **edge table**. Both tables differ in the _which_ information they show what what data is shown in each row.
+
+In order to create a network you need 
+* either a **single node table**, 
+* either a **single edge table**, 
+* you can also have **both**.
+
+The differences and which table you need for your data are explained below.
 
 
-Your data must be in the right format in order to be interpreted by the Vistorian (yes, it's really just a machine). Since there are plenty of possible data formats (and yes, we're just humans), we require you to format your data into Vistorian's format.
-</p>
-
-<h3>Data Tables</h3>
-
-
-<p>The Vistorian requires you to have your data stored in <b>tables</b>. In each table
-<ol>
-<li>The <b>first row</b> contains the table header</li>
-<li>a <b>row</b> corresponds to a <b>data element</b> (e.g. a link in a network, a person on a map, etc...)</li>
-<li>a <b>column</b> indicates an <b>attribute</b> onto these data elements (e.g. age, strenght of connection, etc..).</li>
-</ol>
-</p>
-
-<p>To reduce problems, we advice you to have a look at the <a href="#visus">individual schemas</a> required for each visualization, <b>before</b> creating, formatting and uploading your data table(s). The schema tells your which information the columns in your data table must contain. If you make sure that your table(s) look as similar as the schema tables for the visualization you want to create, you save yourself a lot of trouble. However we know that your jobs is at least as hard as ours and that you have more important things to do than bothering about table formats.</p>
-</p>
-
+## Link Tables
 <p>The below example describes a simple letter correspondance network between three persons:
 
 <table class="example">
