@@ -2,7 +2,9 @@ Networkcube imports data, formatted in tables and store in `csv` (**c**omma **s*
 
 # Data Tables
 
-In order to represent a network, Networkcube knows 2 types of tables: a **node table** and an **edge table**. Both tables differ in the _which_ information they show what what data is shown in each row.
+In order to represent a network, Networkcube knows 2 types of tables: a **node table** and an **link table**. 
+* An link table contains one line per link in the network (alternatively called arcs, relations, edges, etc..)
+* a node table contains one line per node in the network (alternatively called vertex, actor, etc..)
 
 In order to create a network you need 
 * either a **single node table**, 
@@ -13,15 +15,15 @@ The differences and which table you need for your data are explained below.
 
 
 ## Link Tables
-<p>The below example describes a simple letter correspondance network between three persons:
 
-<table class="example">
-<tr><th>Sender</th><th>Receiver</th><th>Number of letters</th></tr>
-<tr><td>Shakespeare</td><td>Balzac</td><td>2</td></tr>
-<tr><td>Aristotle</td><td>Shakespeare</td><td>10</td></tr>
-<tr><td>Balzac</td><td>Nietze</td><td>6</td></tr>
-</table>
-</p>
+Link tables are the most common way to format network information. Each line represents a link in the network while the table columns are the _attributes_ of the links like so:
+
+| Sender | Receiver | Number of letters | Year | Relationship |
+|--------|----------|-------------------|------|--------------|
+| Bob    | Anton    | 2                 | 1810 | Friends      |
+| Bob    | Charles  | 10                | 1801 | Colleagues   | 
+| Bob    | Charles  | 14                | 1801 | Colleagues   | 
+| Bob    | Charles  | 3                 | 1801 | Friends      | 
 
 <p>Each table must be <b>formatted</b> in <a href="http://en.wikipedia.org/wiki/UTF-8">UTF-8</a> formatted <a href="http://en.wikipedia.org/wiki/Comma-separated_values">.csv</a> format (comma separated values) and should have the extension <b>.csv</b>. The above table looks the following in .csv format:
  
