@@ -97,38 +97,33 @@ When time is associated with a link in a dynamic (or temporal, or longitudinal n
     * value of money send regularly between accounts,
     * strength of signals between brain regions.
 
-For visualization, the main difference is that each event is treated as a different link in the network, while a lasting relationship is treated as the same link with varying attributes. The consequence is that when selecting a time-period, e.g. 1801-1806, the network will show all the events between nodes as single links, hence potentially showing multiple links between nodes. The number of links indicates the number of events, e.g. letters between the two nodes in the selected period. 
+For visualization, the main difference is that each event is treated as a different link in the network, while a lasting relationship is treated as the same link with varying attributes. 
 
-In contrast, if the links were lasting relationships, only one link will be shown between the nodes, showing the average weight during the selected time period.
+For example, when selecting a time-period, e.g. 1801-1806, event links will be shown as different links between nodes. The number of links between the same two nodes indicates the number of events, e.g. the number of letters send between the two nodes in the selected period. In contrast, if the links were lasting relationships, only one link will be shown between the nodes, showing the average weight during the selected time period.
+
+To specify an event in your link table, you can stick to the above format. To specify a lasting relationship, you have to add **ID**s to your links. An ID (identifier) is a unique number identifying the same link. The following table shows an example with two lasting relationships (IDs 0 and 1) and the change of their respective weight (`Money ($k)`) over four years each.
+
+| ID | Sender | Receiver | Money($k) | Year |  
+|----|--------|----------|-----------|------|
+| 0  | Anton  | Bob      | 100       | 1801 | 
+| 0  | Anton  | Bob      | 100       | 1802 | 
+| 0  | Anton  | Bob      | 30        | 1803 | 
+| 0  | Anton  | Bob      | 10        | 1804 | 
+| 1  | Anton  | Charles  | 10        | 1801 | 
+| 1  | Anton  | Charles  | 20        | 1802 | 
+| 1  | Anton  | Charles  | 30        | 1803 | 
+| 1  | Anton  | Charles  | 100       | 1804 | 
+
+The first four links are technically the same relationship: money send between Anton and Bob. Selecting the entire time period 1801-1804, the visualization will show 
+* one link between `Anton` and `Bob` with the average `60` as link weight, and 
+* one link between `Anton` and `Charles` with the average `40` as link weight.
+
+ 
+## Node Tables
 
 
 
-<pre>
-Sender,	Receiver, Number of letters
-Shakespeare, Balzac, 2
-Aristotle, Shakespeare, 10
-Balzac, Aristotle, 6
-</pre>
 
-Other common formats are <a href="http://en.wikipedia.org/wiki/Tab-separated_values">.tsv</a> and excel tables. You can use Excel or Google spead sheets to convert your data into csv. You can use <a href="http://csvlint.io/">CSV Lint</a> to check whether you data is in the right format.</p>
-
-<p>You can upload multiple files into Vistorian, but for now, all the information necessary for the same visualization must be contained in one file. After uploading, each file is shown as an individual table.
-</p>
-
-
-
-<h3>Data Schemas</h3>
-
-<p>There are three different ways you can organize your network into tables, depending on the type of data and what you prefer for readability. </p> 
-
-<h4 id="datascheme_simple">The Simple: Single Relation table</h4>
-<p>The above example shows a simple table that is sufficient to create a network. All you need is a single table where each row describes one relation in the network:</p>
-
-<pre>
-Relations (Node1ID, Node2ID, (Relation Strength), (Relation Type), (Date), (Directed))
-</pre>
-
-<p>The <b>Relation table</b> contains one row for every relation in the data, e.g. a friendship, a letter correspondance, etc. The first two columns are mandatory and specify the source and target node of the relation. The other attributes are optional. </p>
 
 <ul class="bulletlist">
 <li><b>Node 1 and 2:</b> Nodes in your network. Connections are created from elements in column <i>Node 1</i> to element in column <i>Node 2</i>. for each element in one of those two columns, the visualization creates a circle. For the network visualization, only those two attributes are required. You can specify multiple columns with <i>Node 2</i>, which means that a connection will be created to the entry in <i>Node 1</i> of that row, but not between the elements in the two <i>Node 2</i> fields. 
