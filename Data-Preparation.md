@@ -13,7 +13,6 @@ In order to create a network you need
 
 The differences and which table you need for your data are explained below.
 
-
 ## Link Tables
 
 Link tables are the most common way to format network information. Each line represents a link in the network and its _attributes_ in the columns.
@@ -36,8 +35,8 @@ The corresponding CSV-file that can directly be imported into Networkcube looks 
 
 The two required fields in every link table are: 
 
-* `Source Node` - name of the source or starting point of a link.
-* `Target Node` - name of the target or end point of a link.
+* **Source Node** - name of the source or starting point of a link.
+* **Target Node** - name of the target or end point of a link.
 
 
 Additional information on the links can be added as additional columns. The following table models a social network in which links between persons, which live in and move between cities, represent the number of letter correspondences over several years, as well as the type of letters.
@@ -55,18 +54,20 @@ The attributes for each link in the above table are `Sender` (_source_, or _star
 
 The additional columns---non-manadory attributes---can express the following information about the network:
 
-* `Weight` - a numeric value, larger than 0 representing link strength. 
-* `Link Type` - a string or numeric value representing the type of the link.
-* `Time` - the date of the link.
-* `Source Node Location` - name of the geographic location of the source node, at the time of the link.
-* `Target Node Location` - name of the geographic location of the target node, at the time of the link.
+* **Weight** - a numeric value, larger than 0 representing link strength. 
+* **Link Type** - a string or numeric value representing the type of the link.
+* **Time** - the date of the link. Dates can be formatted in many different ways ()
+* **Source Node Location** - name of the geographic location of the source node, at the time of the link.
+* **Target Node Location** - name of the geographic location of the target node, at the time of the link.
 
 
-The standard-format of a link table is as follows, while the **order of columns does not matter**.
+In summary, the standard template of a link table is as follows, while the **order of columns does not matter**.
 
 | ID | **Source Node** | **Target Node** | Weight | Time | Link Type | Source Location | Target Location |
 |----|-----------------|-----------------|--------|------|-----------|-----------------|-----------------| 
 | 0  | ...             | ...             | ...    | ...  | ...       | ...             | ...             |                   
+
+### Link IDs for Dynamic Networks.
 
 
 <pre>
