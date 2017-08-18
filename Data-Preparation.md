@@ -56,7 +56,14 @@ The additional columns---non-manadory attributes---can express the following inf
 
 * **Weight** - a numeric value, larger than 0 representing link strength. 
 * **Link Type** - a string or numeric value representing the type of the link.
-* **Time** - the date of the link. Dates can be formatted in many different ways ()
+* **Time** - the date of the link. Dates can be formatted in many different ways such as 
+    * `29/03/1804` 
+    * `03/29/1804`
+    * `1804`
+    * `March 1st, 1804`
+    * `13:39`
+    * `1:39pm` 
+    * ...
 * **Source Node Location** - name of the geographic location of the source node, at the time of the link.
 * **Target Node Location** - name of the geographic location of the target node, at the time of the link.
 
