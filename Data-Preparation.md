@@ -18,15 +18,36 @@ The differences and which table you need for your data are explained below.
 
 Link tables are the most common way to format network information. Each line represents a link in the network while the table columns are the _attributes_ of the links like so:
 
-| Sender | Receiver | Number of letters | Year | Relationship |
-|--------|----------|-------------------|------|--------------|
-| Bob    | Anton    | 2                 | 1810 | Friends      |
-| Bob    | Charles  | 10                | 1801 | Colleagues   | 
-| Bob    | Charles  | 14                | 1801 | Colleagues   | 
-| Bob    | Charles  | 3                 | 1801 | Friends      | 
+| Sender | Sender Location | Receiver | Receiver Location | Number of letters | Year | Relationship | ...
+|--------|-----------------|----------|-------------------|-------------------|------|--------------|-----
+| Bob    | Rome            | Charles  | Lisbon            | 10                | 1801 | Colleagues   | ...
+| Bob    | Rome            | Charles  | Lisbon            | 14                | 1802 | Colleagues   | ...
+| Bob    | Rome            | Charles  | Lisbon            | 3                 | 1803 | Friends      | ...
+| Bob    | Paris           | Anton    | London            | 2                 | 1801 | Friends      | ... 
+| Anton  | London          | Bob      | London            | 5                 | 1801 | Friends      | ... 
+| ...    | ...             | ...      | ...               | ...               | ...  |...           | ...
 
-<p>Each table must be <b>formatted</b> in <a href="http://en.wikipedia.org/wiki/UTF-8">UTF-8</a> formatted <a href="http://en.wikipedia.org/wiki/Comma-separated_values">.csv</a> format (comma separated values) and should have the extension <b>.csv</b>. The above table looks the following in .csv format:
- 
+This table models a social network in which links between persons, which live in and move between cities, represent the number and type of letter correspondences. The attributes for each link in the above table are `Sender` (_source_, or _start node_), `Receiver` (_target_, or _end node_), `Number of letters`, `Year` and `Relationship`, as well as the respective locations for sender and receiver.
+
+To construct and visualize the network, we must tell Networkcube/The Vistorian which column contains which information in the network and for the visualization. The two mandatory attributes are: 
+
+* `Source Node` - the source or starting point of a link. This is a required attribute.
+* `Target Node` - the target or end point of a link. This is a required attribute. 
+
+A table with only two columns, one for `Source Node`, one for `Target Node`, are sufficient to create a network. The following attributes are complimentary:
+
+* `Weight` - a numeric value, larger than 0 representing link strength. 
+* `Link Type` - a string or numeric value representing the type of the link.
+* `Time` - the date of the link.
+* `Source Node Location` - name of the geographic location of the source node, at the time of the link.
+* `Target Node Location` - name of the geographic location of the target node, at the time of the link.
+
+Hence, the standard-format of a link table is as follows, while the **order of columns does not matter**.
+
+| ID | **Source Node** | **Target Node** | Weight | Time | Link Type | Source Node Location | Target Node Location |----|-----------------|-----------------|--------|------|-----------|----------------------|----------------------| 
+| 0  | ...             | ...             | ...    | ...  | ...       | ...                  | ... 
+
+
 <pre>
 Sender,	Receiver, Number of letters
 Shakespeare, Balzac, 2
