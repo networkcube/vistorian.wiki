@@ -75,7 +75,7 @@ In summary, the standard template of a link table is as follows, while the **ord
 | 0  | ...             | ...             | ...    | ...  | ...       | ...             | ...             |                   
 
 
-### Link IDs for Dynamic Networks
+### Links in Dynamic Networks
 
 When time is associated with a link (dynamic, or temporal network), there are two options how to interpret a link: 
 
