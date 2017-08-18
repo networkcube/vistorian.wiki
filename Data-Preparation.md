@@ -1,26 +1,39 @@
-Networkcube imports data, formatted in tables and store in `csv` (**c**omma **s**eparated **v**alues, https://en.wikipedia.org/wiki/Comma-separated_values) files. You can export `csv`-files from MS Excel, Apple's Numbers (File -> Export to -> CSV) as well as from google spreadsheets (File -> Download as -> Comma-separated values). The following explains what information you need in your tables.
+Networkcube imports data formatted in tables and stored in `csv` (**c**omma **s**eparated **v**alues, https://en.wikipedia.org/wiki/Comma-separated_values) files. You can export `csv`-files from MS Excel, Apple's Numbers (File -> Export to -> CSV) as well as from google spreadsheets (File -> Download as -> Comma-separated values). If you have edited or compiled your data files manually, you can use a CSVLint (https://csvlint.io), simple online tool to check if your CSV file is properly formatted. 
+
+This page what information you need in your CSV files / tables.
+
+# Terminology
+
+A **network** (or graph) is a set of **nodes** (or actors, or vertices, etc...) and **links** (or relations, or edges, or arcs, etc...). **Attributes** are values associated to nodes and links.
+Our network model currently supports:
+* multiple links between the same pair or nodes,
+* geographic locations associated to nodes, 
+* and time, i.e. changing network topology, attributes, and locations
+
 
 # Data Tables
 
-In order to represent a network, Networkcube knows 2 types of tables: a **node table** and an **link table**. 
-* An link table contains one line per link in the network (alternatively called arcs, relations, edges, etc..)
-* a node table contains one line per node in the network (alternatively called vertex, actor, etc..)
+Networkcube/The Vistorian knows three types of tables: 
 
-In order to create a network you need 
-* either a **single node table**, 
-* either a **single edge table**, 
-* you can also have **both**.
+* a **link table** containing one row per link in the network while columns specify link attributes
+* a **node table** containing one row per node in the network while columns specify node attributes
+* a **location table** containing one row per geographic location and their coordinates
 
-The differences and which table you need for your data are explained below.
+In order to specify a network you need:
+
+* **a single node table**, or
+* **a single edge table**, or
+* **both**.
+
+Both, node and link tables can express the same network, but in many cases having your data in node or in link table format makes life easier. However, in some cases you have to provide a node table, or a link table or even both. The differences between node and link tables and which table(s) you need for your specific data are explained below.
 
 ## Link Tables
 
-Link tables are the most common way to format network information. Each line represents a link in the network and its _attributes_ in the columns.
-
+Link tables are the most common way to format network information. Each line represents a link in the network and its _attributes_ in the columns. Using link tables you can specify a variety of attributes proper to links (e.g. weight, time). However, you cannot specify global properties of nodes, such a node type
 
 ### Simple Link Tables
 
-The simplest link table has only two columns (attributes), one that specifies the source node of a link and one that specifies the target node: 
+The simplest link table that creates a very simple network has only two columns (attributes), one that specifies the source node of a link and one that specifies the target node: 
 
 | Sender  | Receiver | 
 |---------|----------|
@@ -43,26 +56,26 @@ The two required fields in every link table are:
 * **Target Node** - name of the target or end point of a link.
 
 
-### Complexer Link Tables
+### Link Attributes
 
-Additional information on the links can be added as additional columns. The following table models a social network in which links between persons, which live in and move between cities, represent the number of letter correspondences over several years, as well as the type of letters.
+Additional information for each link can be added as additional columns to the link table. The following table models a social network in which links between persons that live in and move between cities, represent money transactions over several years, as well as the type of transaction.
 
-| Sender | Sender Location | Receiver | Receiver Location | Number of letters | Year | Letter Type  |
-|--------|-----------------|----------|-------------------|-------------------|------|--------------|
-| Bob    | Rome            | Charles  | Lisbon            | 10                | 1801 | Work         | 
-| Bob    | Rome            | Charles  | Lisbon            | 14                | 1802 | Work         | 
-| Bob    | Rome            | Charles  | Lisbon            | 3                 | 1803 | Personal     | 
-| Bob    | Paris           | Anton    | London            | 2                 | 1801 | Personal     |  
-| Anton  | London          | Bob      | London            | 5                 | 1801 | Personal     |  
-| ...    | ...             | ...      | ...               | ...               | ...  |...           | 
+| Sender | Sender Location | Receiver | Receiver Location | Amount | Year | Type         |
+|--------|-----------------|----------|-------------------|--------|------|--------------|
+| Bob    | Rome            | Charles  | Lisbon            | 10     | 1801 | Loan         | 
+| Bob    | Paris           | Charles  | Lisbon            | 14     | 1803 | Gift         | 
+| Bob    | Rome            | Charles  | Lisbon            | 3      | 1810 | Purchase     | 
+| Bob    | Rome            | Anton    | London            | 2      | 1801 | Purchase     |  
+| Anton  | London          | Bob      | London            | 5      | 1810 | Loan         |  
+| ...    | ...             | ...      | ...               | ...    | ...  |...           | 
 
-The attributes for each link in the above table are `Sender` (_source_, or _start node_), `Receiver` (_target_, or _end node_), `Number of letters`, `Year` and `Letter Type`, as well as the respective locations for sender and receiver.
+This table contains one row per transaction. Besides sender and receiver, each transaction has a time (`Year`), a weight (`Amount`), a type (`Type`) as well as the current locations of the persons involved in the transaction. Note that in row 2 (in 1803), Bob is sending the money from Paris, not from London.
 
-The additional columns---non-manadory attributes---can express the following information about the network:
+The additional columns / attributes can express the following information about the network:
 
-* **Weight** - a numeric value, larger than 0 representing link strength. 
-* **Link Type** - a string or numeric value representing the type of the link.
-* **Time** - the date of the link. Dates can be formatted in many different ways as long as the entire table uses the same format. The type of format can be specified later in the application.
+* **Weight** - a numeric value larger than 0
+* **Link Type** - a categorical value (a string or number) representing the type of the link.
+* **Time** - the time stamp of a link. Times can be anything from a specific millisecond to a year and can be formatted in many different ways as long as the **entire table uses the same time format**. Possible time formats are: 
     * `29/03/1804` 
     * `03/29/1804`
     * `1804`
@@ -73,8 +86,14 @@ The additional columns---non-manadory attributes---can express the following inf
 * **Source Node Location** - name of the geographic location of the source node, at the time of the link.
 * **Target Node Location** - name of the geographic location of the target node, at the time of the link.
 
+When specifying geographic locations, the application searches for their coordinates online. In order to retrieve the correct coordinates, the following guideline helps the visualization finding the right geocoordinates: 
+     * **Uniqueness**: `Brest, France` instead of `Brest` (which exists in Belarus, too) 
+     * **Existence**: `Charles' Drugstore, Alfama, Lisbon` instead of `Charles' Drugstore`, which may not have any geocoordinates associated to it
+     * **Contemporaneity**: `St. Petersburgh` instead of the old name `Leningrad`.
 
-In summary, the standard template of a link table is as follows, while the **order of columns does not matter**.
+There is a workaround to allow you specify antique or imprecise names, using location tables (see below).
+
+In summary, the standard template for a link table is as follows, while the **order of columns does not matter**. Mandatory attributes are highlighted **bold**.
 
 | ID | **Source Node** | **Target Node** | Weight | Time | Link Type | Source Location | Target Location |
 |----|-----------------|-----------------|--------|------|-----------|-----------------|-----------------| 
@@ -83,14 +102,14 @@ In summary, the standard template of a link table is as follows, while the **ord
 
 ### Links in Dynamic Networks
 
-When time is associated with a link in a dynamic (or temporal, or longitudinal network), there are two options how a link can be interpreted.
+When time is associated with a link in a dynamic network (or temporal, or longitudinal network), there are two options what a link can mean:
 
-* **Events**: An event represents an individual action or objets exchanged in the time attribute. For example, 
+* **Event**: An event represents an individual action or objets exchanged in the time attribute. For example, 
     * a letter or message send between two persons at a specific date,
     * a citation between two papers,
-    * a transaction between two accounts. In this case, link weight could represent the amount send.
+    * a transaction between two accounts. Link weight could represent the amount send.
 
-* **Lasting relations**: Lasting relations are relationships that last over a longer period but, the link weight changes over time. For example
+* **Lasting relation**: Lasting relations are relationships that last over a longer period but, the link weight changes over time. For example
     * number of letters or messages send per week,
     * number of people migrating between countries per month,
     * number of citations per year,
