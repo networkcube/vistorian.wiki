@@ -16,9 +16,11 @@ The differences and which table you need for your data are explained below.
 
 ## Link Tables
 
-Link tables are the most common way to format network information. Each line represents a link in the network.
+Link tables are the most common way to format network information. Each line represents a link in the network and its _attributes_ in the columns.
 
-The simplest link table has only two columns, one that specifies the source node of a link and one that specifies the target node: 
+### Minimal Link Tables 
+
+The simplest link table has only two columns (attributes), one that specifies the source node of a link and one that specifies the target node: 
 
 | Sender  | Receiver | 
 |---------|----------|
@@ -35,8 +37,15 @@ The corresponding CSV-file looks like this:
     Charles, Maria  
     Maria, Anton 
 
+Hence, the two manadory fields in every link table are: 
+
+* `Source Node` - name of the source or starting point of a link.
+* `Target Node` - name of the target or end point of a link.
 
 
+### Additional Attributes 
+
+Additional information on the links can be added in additional columns
 
 | Sender | Sender Location | Receiver | Receiver Location | Number of letters | Year | Relationship | ...
 |--------|-----------------|----------|-------------------|-------------------|------|--------------|-----
@@ -51,8 +60,6 @@ This table models a social network in which links between persons, which live in
 
 To construct and visualize the network, we must tell Networkcube/The Vistorian which column contains which information in the network and for the visualization. The two mandatory attributes are: 
 
-* `Source Node` - the source or starting point of a link. This is a required attribute.
-* `Target Node` - the target or end point of a link. This is a required attribute. 
 
 A table with only two columns, one for `Source Node`, one for `Target Node`, are sufficient to create a network. The following attributes are complimentary:
 
