@@ -56,7 +56,7 @@ The additional columns---non-manadory attributes---can express the following inf
 
 * **Weight** - a numeric value, larger than 0 representing link strength. 
 * **Link Type** - a string or numeric value representing the type of the link.
-* **Time** - the date of the link. Dates can be formatted in many different ways such as 
+* **Time** - the date of the link. Dates can be formatted in many different ways as long as the entire table uses the same format. The type of format can be specified later in the application.
     * `29/03/1804` 
     * `03/29/1804`
     * `1804`
