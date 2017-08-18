@@ -74,7 +74,24 @@ In summary, the standard template of a link table is as follows, while the **ord
 |----|-----------------|-----------------|--------|------|-----------|-----------------|-----------------| 
 | 0  | ...             | ...             | ...    | ...  | ...       | ...             | ...             |                   
 
-### Link IDs for Dynamic Networks.
+
+### Link IDs for Dynamic Networks
+
+When time is associated with a link (dynamic, or temporal network), there are two options how to interpret a link: 
+
+* **Events**: An event represents an individual exchanged object at the instant declared in the time attribute. For example, 
+    * a single letter or message send between two persons at a specific date,
+    * a single transaction between two accounts. In this case, link weight could represent the amount send.
+* **Lasting relations**: Lasting relations are relationships that last over a longer period but, the link weight changes over time. For example
+    * number of letters or messages send per year
+    * number of people migrating between countries
+    * value of money send regularly between accounts
+    * strength of signals between brain regions
+
+For visualization, the main difference is that each event is treated as a different link in the network, while a lasting relationship is treated as the same link with varying attributes. The consequence is that when selecting a time-period, e.g. 1801-1806, the network will show all the events between nodes as single links, hence potentially showing multiple links between nodes. The number of links indicates the number of events, e.g. letters between the two nodes in the selected period. 
+
+In contrast, if the links were lasting relationships, only one link will be shown between the nodes, showing the average weight during the selected time period.
+
 
 
 <pre>
