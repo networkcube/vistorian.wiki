@@ -16,6 +16,10 @@ The differences and which table you need for your data are explained below.
 ## Link Tables
 
 Link tables are the most common way to format network information. Each line represents a link in the network and its _attributes_ in the columns.
+
+
+### Simple Link Tables
+
 The simplest link table has only two columns (attributes), one that specifies the source node of a link and one that specifies the target node: 
 
 | Sender  | Receiver | 
@@ -38,6 +42,8 @@ The two required fields in every link table are:
 * **Source Node** - name of the source or starting point of a link.
 * **Target Node** - name of the target or end point of a link.
 
+
+### Complexer Link Tables
 
 Additional information on the links can be added as additional columns. The following table models a social network in which links between persons, which live in and move between cities, represent the number of letter correspondences over several years, as well as the type of letters.
 
@@ -77,16 +83,19 @@ In summary, the standard template of a link table is as follows, while the **ord
 
 ### Links in Dynamic Networks
 
-When time is associated with a link (dynamic, or temporal network), there are two options how to interpret a link: 
+When time is associated with a link in a dynamic (or temporal, or longitudinal network), there are two options how a link can be interpreted.
 
-* **Events**: An event represents an individual exchanged object at the instant declared in the time attribute. For example, 
-    * a single letter or message send between two persons at a specific date,
-    * a single transaction between two accounts. In this case, link weight could represent the amount send.
+* **Events**: An event represents an individual action or objets exchanged in the time attribute. For example, 
+    * a letter or message send between two persons at a specific date,
+    * a citation between two papers,
+    * a transaction between two accounts. In this case, link weight could represent the amount send.
+
 * **Lasting relations**: Lasting relations are relationships that last over a longer period but, the link weight changes over time. For example
-    * number of letters or messages send per year
-    * number of people migrating between countries
-    * value of money send regularly between accounts
-    * strength of signals between brain regions
+    * number of letters or messages send per week,
+    * number of people migrating between countries per month,
+    * number of citations per year,
+    * value of money send regularly between accounts,
+    * strength of signals between brain regions.
 
 For visualization, the main difference is that each event is treated as a different link in the network, while a lasting relationship is treated as the same link with varying attributes. The consequence is that when selecting a time-period, e.g. 1801-1806, the network will show all the events between nodes as single links, hence potentially showing multiple links between nodes. The number of links indicates the number of events, e.g. letters between the two nodes in the selected period. 
 
