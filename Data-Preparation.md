@@ -16,7 +16,27 @@ The differences and which table you need for your data are explained below.
 
 ## Link Tables
 
-Link tables are the most common way to format network information. Each line represents a link in the network while the table columns are the _attributes_ of the links like so:
+Link tables are the most common way to format network information. Each line represents a link in the network.
+
+The simplest link table has only two columns, one that specifies the source node of a link and one that specifies the target node: 
+
+| Sender  | Receiver | 
+|---------|----------|
+| Bob     | Anton    | 
+| Bob     | Charles  | 
+| Charles | Maria    | 
+| Maria   | Anton    | 
+
+The corresponding CSV-file looks like this: 
+
+    Sender, Receiver 
+    Bob, Anton 
+    Bob, Charles  
+    Charles, Maria  
+    Maria, Anton 
+
+
+
 
 | Sender | Sender Location | Receiver | Receiver Location | Number of letters | Year | Relationship | ...
 |--------|-----------------|----------|-------------------|-------------------|------|--------------|-----
