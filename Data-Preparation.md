@@ -44,8 +44,9 @@ A table with only two columns, one for `Source Node`, one for `Target Node`, are
 
 Hence, the standard-format of a link table is as follows, while the **order of columns does not matter**.
 
-| ID | **Source Node** | **Target Node** | Weight | Time | Link Type | Source Node Location | Target Node Location |----|-----------------|-----------------|--------|------|-----------|----------------------|---------------------| 
-| 0  | ...             | ...             | ...    | ...  | ...       | ...                  | ...                          |
+| ID | **Source Node** | **Target Node** | Weight | Time | Link Type | Source Location | Target Location |
+|----|-----------------|-----------------|--------|------|-----------|-----------------|-----------------| 
+| 0  | ...             | ...             | ...    | ...  | ...       | ...             | ...             |                   
 
 
 <pre>
