@@ -2,6 +2,10 @@ Networkcube imports data formatted in tables and stored in `csv` (**c**omma **s*
 
 This page what information you need in your CSV files / tables.
 
+
+
+
+
 # Terminology
 
 A **network** (or graph) is a set of **nodes** (or actors, or vertices, etc...) and **links** (or relations, or edges, or arcs, etc...). **Attributes** are values associated to nodes and links.
@@ -9,6 +13,10 @@ Our network model currently supports:
 * multiple links between the same pair or nodes,
 * geographic locations associated to nodes, 
 * and time, i.e. changing network topology, attributes, and locations
+
+
+
+
 
 
 # Data Tables
@@ -133,22 +141,104 @@ To specify an event in your link table, you can stick to the above format. To sp
 | 1  | Anton  | Charles  | 30        | 1803 | 
 | 1  | Anton  | Charles  | 100       | 1804 | 
 
-The first four links are technically the same relationship: money send between Anton and Bob. Selecting the entire time period 1801-1804, the visualization will show 
+The first four links are semantically the same relationship: money send between Anton and Bob (over several years). In the visualization, selecting the entire time period 1801-1804 will show 
 * one link between `Anton` and `Bob` with the average `60` as link weight, and 
 * one link between `Anton` and `Charles` with the average `40` as link weight.
 
- 
+**Summary:** A single link table is sufficient to specify a network. Link tables contain one line per link, allowing to specify attributes on links as well as locations of the respective nodes at the time of the relationship. Some information in link tables are redundant, as in the example just above. While there are technically more sophisticated data and table formats, link tables are human readable and edible with common spread-sheet applications. 
+
+
+
 ## Node Tables
 
+Node tables contain on line (row) per node in the network. Node tables can be used in two ways: 
+
+* **Specifying a network:** similar to link tables, a single node table can be used to create a network.
+* **Complementing a link table:** while the link table contains links and their attributes, a node table can deliver nodes and their attributes to the same network. 
+
+Both cases are discussed below.
+
+### Node Tables for Network Creation
+
+A common format used by historians are genealogies. The table below specifies a genealogy where each row contains the immediate family relationships of a person:
+
+| Child     | Mother | Father  | God-father | God-mother | Place-of-birth |
+|-----------|--------|---------|------------|------------|----------------|
+| Bob       | Celine | Charles | Dave       | Eve        | Paris          |  
+| Ana       | Fannie | Gerd    | Mike       | Dianne     | London         |  
+| Celine    | Maria  | João    | Pedro      | Ana        | Lisbon         |  
+
+This node table can be interpreted to contain **one column per link**. In other words, we want the network to contain one link between each node in the `child` column and each node in the associated columns: `Mother`, `Father`, `God-father`, `God-mother`. We could even create a node for each name in the `Place-of-birth` field, if desired. 
+
+When using node tables as in the example above, the visualization interprets the column name (e.g, `Mother`) as link type and colors links differently.
+
+In short, a node table used individually has the following template. Bold headers are required columns.
+
+| **Node** | Node Type | **Relation_1**| Relation_2 | Relation_3 | ... |
+|----------|-----------|---------------|------------|------------|-----|
+| ...      | ...       | ...           | ...        | ...        | ... |
+| ...      | ...       | ...           | ...        | ...        | ... |
+
+* **Node:** the name of the node whose relations are specified in this row.
+* **Node Type:** a node type if required.
+* **Relation_1-Relation_n:** columns specifying the connections of the node in this column. 
+
+
+## Node Tables complementing Link Tables
+
+Eventually, some networks may require both node and link tables: 
+* link tables to specify links and their attributes, and 
+* node tables to specify nodes and their attributes. 
+
+A node and a link tables are related through node names. I.e the node names in the node table **must match** the names of source and target nodes in the link table. The visualization looks up the names internally to create the network. The following two tables show a simple example of a social network where each node has a profession.
+
+**Link table:** 
+
+| Sender  | Receiver | 
+|---------|----------|
+| Ana     | Charles  |
+| Charles | Bob      | 
+| ...     | ...      | 
+
+
+**Node table:** 
+
+| Name    | Profession |
+| --------|------------|
+| Ana     | Lawyer     |
+| Bob     | Merchant   | 
+| Charles | Accountant | 
 
 
 
 
-<ul class="bulletlist">
-<li><b>Node 1 and 2:</b> Nodes in your network. Connections are created from elements in column <i>Node 1</i> to element in column <i>Node 2</i>. for each element in one of those two columns, the visualization creates a circle. For the network visualization, only those two attributes are required. You can specify multiple columns with <i>Node 2</i>, which means that a connection will be created to the entry in <i>Node 1</i> of that row, but not between the elements in the two <i>Node 2</i> fields. 
-<li><b>Relation stength (optional):</b> If a relation strength is specified, the thickness of links in the node-link diagram is proportional to the values in the specified column.</li>
-<li><b>Relation Type (optional):</b> If a relation type is specified for a node pair, links in the node-link diagram are colored according to the values in the specified colum. A legend shows which colors correspond to which relation types.</li>
-<li><b>Date (optional):</b> If a date is associated with a connection, a time slider is shown in the visualization that allows you to specify which connections are visible, i.e. for which time periods you want to see connections. Dates must be formatted as follows:
+
+# Finding the Right Format
+
+Which tables you need and which information needs to go where depends on every specific case. There might also be may cases that are not currently supported by our visualizations, e.g. locations associated to links. In this case, please send us an email: benj.bach@gmail.com.
+
+This section gives some brief guidelines to find the right tables and formatting.
+
+
+* Your network is a genealogy: Use a single node table, with each column being a family relation
+* Your network has no attributes to nodes and links: use a single link table
+* Your network has only link attributes (link weight, link type, link time, source/target locations): use a single link table and specify each attribute in a column 
+* Your network has attributes on nodes (type): use both tables; a node table to specify node attributes and a link table to specify link attributes.
+
+
+## Currently Work-In-Progress or Unsupported Scenarios
+
+The following cases are currently under development. If you are interested in a particular case, please let us know and/or join the development team.
+
+* Nodes with fixed locations (i.e. node location in node table)
+* Link Directionality
+* Multiple node types in node table
+
+
+# General Formatting Information
+
+## Formatting Time
+
 <table class="pattern" id="dateformat">
 <thead>
 <tr>
@@ -216,34 +306,3 @@ The first four links are technically the same relationship: money send between A
 </tbody>
 </table></li>
 </ul>
-
-<p>If you chose this format, you can specify attributes (weight, time, etc.) on your relations, but you <i>can't</i> specify attributes on the nodes (e.g. age, location, etc). </p>
-
-<h4 id="datascheme_powerful">The Powerful: Node and Relation tables</h4>
-<p>This format allows you to specify attributes on both relations (e.g. weight, data) <i>and</i> nodes (e.g. age, location), but is slighly more complex than the previous schema because it requires you to have two tables:</p>
-
-<pre>
-Relations (NodeID_1, NodeID_2, (Weight), (Type), (Date), (IsDirected))
-</pre>
-<pre>
-Nodes (NodeID, (Node Label), (Size),)
-</pre>
-
-<p>The <b>Relation table</b> is the same as for the simple schema and specifies the relations in your network plus its attributes. The <b>Node table</b> contains one row for every node in the network. The first column defines the node ID that appears in the <b>Relation table</b>. If a node label is spefied, this label is shown in the visualization instead of the ID.</p>
-
-<h4 id="datascheme_lazy">The Lazy: Single Node Table</h4>
-
-<p>Some data sets, e.g. genealogical data, assign the same type of relations to all nodes (e.g. mother, father). In this case, a single table is sufficient that specifies each node as row and assigns other nodes as attributes: </p>
-
-<pre>
-Nodes (NodeID, (Node Label), (Node2)*)
-</pre>
-
-<ul class="bulletlist">
-<li><b>NodeID:</b> ID of the node in this row.</li>
-<li><b>Node Label:</b> Shown as node label in the visualization if specified.</li>
-<li><b>NodeID_2:</b> There can be as many columns as you wish, each one specifying one relation with its node. The column header (<i>Node2</i>) hereby specifies the name of the relation (e.g. mother, father).</li>
-</ul>
-
-<p>Note that with a single node table, you cannot specify any attributes for the relations, such as strengh or dates.</p>
-
