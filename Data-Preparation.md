@@ -145,6 +145,20 @@ The first four links are semantically the same relationship: money send between 
 * one link between `Anton` and `Bob` with the average `60` as link weight, and 
 * one link between `Anton` and `Charles` with the average `40` as link weight.
 
+Of course, you can create a network with multiple relationships by using one IDs per relationship. The following table shows two relationships between `Anton` and `Bob` and three relationships between `Anton` and `Charles`.
+
+| ID | Sender | Receiver | Money($k) | Year |   
+|----|--------|----------|-----------|------|
+| 0  | Anton  | Bob      | 100       | 1801 | 
+| 0  | Anton  | Bob      | 100       | 1802 | 
+| 1  | Anton  | Bob      | 30        | 1803 | 
+| 1  | Anton  | Bob      | 10        | 1804 | 
+| 2  | Anton  | Charles  | 10        | 1801 | 
+| 3  | Anton  | Charles  | 20        | 1802 | 
+| 3  | Anton  | Charles  | 30        | 1803 | 
+| 4  | Anton  | Charles  | 100       | 1804 | 
+
+
 **Summary:** A single link table is sufficient to specify a network. Link tables contain one line per link, allowing to specify attributes on links as well as locations of the respective nodes at the time of the relationship. Some information in link tables are redundant, as in the example just above. While there are technically more sophisticated data and table formats, link tables are human readable and edible with common spread-sheet applications. 
 
 
