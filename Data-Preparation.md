@@ -34,6 +34,8 @@ The Vistorian knows three types of tables and depending on your network you need
     | Bob     | Charles  | 
 
 * a **node table** contains one row per node in the network while columns specify node attributes
+
+
 * a **location table** contains one row per geographic location and their coordinates
 
 Both, node and link tables can express the same network, but in many cases having your data in node or in link table format makes life easier. However, in some cases you have to provide a node table, or a link table or even both. The differences between node and link tables and which table(s) you need for your specific data are explained below.
@@ -57,12 +59,11 @@ The following explains examples of how to provide the above information in link 
 
 The simplest link table that creates a very simple network has only two columns (attributes), one that specifies the source node of a link and one that specifies the target node: 
 
-| Sender  | Receiver | 
-|---------|----------|
-| Bob     | Anton    | 
-| Bob     | Charles  | 
-| Charles | Maria    | 
-| Maria   | Anton    | 
+| Sender  | Receiver | Attribute_1| ... |
+|---------|----------|------------|-----|
+| Bob     | Anton    | A          | ... |
+| Bob     | Charles  | B          | ... |
+| Charles | Maria    | A          | ... |
 
 The corresponding CSV-file that can directly be imported into Networkcube looks like this: 
 
