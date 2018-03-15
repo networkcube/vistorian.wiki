@@ -74,7 +74,7 @@ The simplest link table that creates a very simple network has only two columns 
 | Bob     | Charles  |
 | Charles | Maria    | 
 
-The corresponding CSV-file that can directly be imported into Networkcube looks like this: 
+The corresponding CSV-file that can directly be imported into The Vistorian looks like this: 
 
     Sender, Receiver 
     Bob, Anton 
@@ -249,7 +249,26 @@ A node and a link tables are related through node names. I.e the node names in t
 
 
 
+## Location Tables
 
+The Vistorian automatically creates location tables if you have specified any 'source_locations' or 'target_locations' in the link table. If these names are modern names, our database will find the geo-coordinates. 
+
+If you are using places which are unlikely to be registered in any modern street atlas, you may want to provide Vistorian with the names and geo-coordinates you have. In this case, you can upload your own location table. 
+
+| Username | Longitude | Latitude  | 
+|----------|-----------|-----------|
+| Atlantis | 13.4      | 45.2      |
+
+
+When you assign the location table in The Vistorian, you will see a fourth colum, called 'geoname'. This is an internal value that you do not have to provide. It's the modern name The Vistorian is looking for in the geoname database. It is separate from the 'username' so you can display your alternative name (e.g. 'Koenigsberg') instead of the modern and English name ('Kaliningrad'). 
+
+If you find that any coordinates are wrong you can either
+* insert them by hand, directly in the Vistorian interface, or
+* try a more specific 'geoname', e.g. 'Brest, France' instead of simply 'Brest' which might locate Brest in Belarus.  
+
+I both cases, if you find your location to be wrong (e.g. visualized on the map), you can either
+* try another or more specific 'geoname' (e.g. 'Brest, France'), or 
+* insert the new coordinates in the table in the Vistorian interface.
 
 # Finding the Right Format
 
