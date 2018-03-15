@@ -28,15 +28,24 @@ The Vistorian knows three types of tables and depending on your network you need
 
 * a **link table** contains one row per link in the network while columns specify link attributes
 
-    | Source  | Target   | 
-    |---------|----------|
-    | Bob     | Anton    | 
-    | Bob     | Charles  | 
+    | Source  | Target  | Attr_1 | ... | 
+    |---------|---------|--------|-----|
+    | Bob     | Anton   | A      | ... |
+    | Bob     | Charles | B      | ... |
 
-* a **node table** contains one row per node in the network while columns specify node attributes
+* a **node table** contains one row per node in the network while columns specify types of relations to other nodes:
 
+    | Node  | Partner  | Friend  | ... | 
+    |-------|----------|---------|-----|
+    | Ana   | Anton    | A       | ... |
+    | Bob   | Charles  | B       | ... |
 
 * a **location table** contains one row per geographic location and their coordinates
+  
+    | Username | Longitude | Langitude | 
+    |----------|-----------|-----------|
+    | Atlantis | 13.4      | 45.2      |
+
 
 Both, node and link tables can express the same network, but in many cases having your data in node or in link table format makes life easier. However, in some cases you have to provide a node table, or a link table or even both. The differences between node and link tables and which table(s) you need for your specific data are explained below.
 
@@ -59,11 +68,11 @@ The following explains examples of how to provide the above information in link 
 
 The simplest link table that creates a very simple network has only two columns (attributes), one that specifies the source node of a link and one that specifies the target node: 
 
-| Sender  | Receiver | Attribute_1| ... |
-|---------|----------|------------|-----|
-| Bob     | Anton    | A          | ... |
-| Bob     | Charles  | B          | ... |
-| Charles | Maria    | A          | ... |
+| Sender  | Receiver |
+|---------|----------|
+| Bob     | Anton    | 
+| Bob     | Charles  |
+| Charles | Maria    | 
 
 The corresponding CSV-file that can directly be imported into Networkcube looks like this: 
 
