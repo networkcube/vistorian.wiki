@@ -1,45 +1,53 @@
-Networkcube imports data formatted in tables and stored in `csv` (**c**omma **s**eparated **v**alues, https://en.wikipedia.org/wiki/Comma-separated_values) files. You can export `csv`-files from MS Excel, Apple's Numbers (File -> Export to -> CSV) as well as from google spreadsheets (File -> Download as -> Comma-separated values). If you have edited or compiled your data files manually, you can use a CSVLint (https://csvlint.io), simple online tool to check if your CSV file is properly formatted. 
+The Vistorian imports data formatted in tables in `csv` format (**c**omma **s**eparated **v**alues, https://en.wikipedia.org/wiki/Comma-separated_values) files. Each csv contains one table. You can export `csv`-files from 
+* MS Excel ([File > Save As > Select file type 'CSV'](https://support.office.com/en-ie/article/import-or-export-text-txt-or-csv-files-5250ac4c-663c-47ce-937b-339e391393ba)) 
+* Apple's Numbers (File -> Export to -> CSV),
+* google spreadsheets (File -> Download as -> Comma-separated values), or
+* you can create `CSV` by hand in any text editor.
 
-This page what information you need in your CSV files / tables.
+If you have edited or compiled your data files manually, you can use the free online tool [CSVLint](https://csvlint.io) to check if your CSV file is properly formatted. 
 
-
-
+This page explains what information you can put in your CSV files so The Vistorian can visualize it. There are some rules to follow where which information goes.
 
 
 # Terminology
 
+This document and the [Visualization Manual](http://github.com/networkcube/networkcube/wiki/Visualization-Manual) follow the general network terminology, however there are many concepts, potentially meaning the same.
+
 A **network** (or graph) is a set of **nodes** (or actors, or vertices, etc...) and **links** (or relations, or edges, or arcs, etc...). **Attributes** are values associated to nodes and links.
-Our network model currently supports:
-* multiple links between the same pair or nodes,
-* geographic locations associated to nodes, 
-* and time, i.e. changing network topology, attributes, and locations
+Our network model currently supports the following information:
 
-
-
+* multiple links between the same pair of nodes,
+* geographic locations associated to nodes, changing over time,  
+* time, i.e. changing network topology, attributes, and locations
 
 
 
 # Data Tables
 
-Networkcube/The Vistorian knows three types of tables: 
+The Vistorian knows three types of tables and depending on your network you need to provide between 1 and all 3 tables (explained later).
 
-* a **link table** containing one row per link in the network while columns specify link attributes
-* a **node table** containing one row per node in the network while columns specify node attributes
-* a **location table** containing one row per geographic location and their coordinates
-
-In order to specify a network you need:
-
-* **a single node table**, or
-* **a single edge table**, or
-* **both**.
+* a **link table** contains one row per link in the network while columns specify link attributes
+* a **node table** contains one row per node in the network while columns specify node attributes
+* a **location table** contains one row per geographic location and their coordinates
 
 Both, node and link tables can express the same network, but in many cases having your data in node or in link table format makes life easier. However, in some cases you have to provide a node table, or a link table or even both. The differences between node and link tables and which table(s) you need for your specific data are explained below.
 
 ## Link Tables
 
-Link tables are the most common way to format network information. Each line represents a link in the network and its _attributes_ in the columns. Using link tables you can specify a variety of attributes proper to links (e.g. weight, time). However, you cannot specify global properties of nodes, such a node type
+Link tables are the most common way to format network information. Each row represents a link in the network with the link's _attributes_ in columns. Using link tables you can specify a variety of link attributes such as 
+* link weight
+* link type
+* link time (read [how to format links with time](https://github.com/networkcube/networkcube/wiki/Data-Preparation#links-in-dynamic-networks))
+* geolocation of source node
+* geolocation of target node
+* direction (_coming soon_)
 
-### Simple Link Tables
+In link tables, you cannot specify attributes for nodes, such a node type.
+
+The following explains examples of how to provide the above information in link tables.
+
+
+### Simple Link Tables (no link attributes)
 
 The simplest link table that creates a very simple network has only two columns (attributes), one that specifies the source node of a link and one that specifies the target node: 
 
