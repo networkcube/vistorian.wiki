@@ -28,10 +28,10 @@ The Vistorian knows three types of tables and depending on your network you need
 
 * a **link table** contains one row per link in the network while columns specify link attributes
 
-| Source  | Target   | 
-|---------|----------|
-| Bob     | Anton    | 
-| Bob     | Charles  | 
+    | Source  | Target   | 
+    |---------|----------|
+    | Bob     | Anton    | 
+    | Bob     | Charles  | 
 
 * a **node table** contains one row per node in the network while columns specify node attributes
 * a **location table** contains one row per geographic location and their coordinates
