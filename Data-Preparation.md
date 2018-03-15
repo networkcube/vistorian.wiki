@@ -251,7 +251,7 @@ A node and a link tables are related through node names. I.e the node names in t
 
 ## Location Tables
 
-The Vistorian automatically creates location tables if you have specified any 'source_locations' or 'target_locations' in the link table. If these names are modern names, our database will find the geo-coordinates. 
+The Vistorian automatically creates location tables if you have specified any 'source_locations' or 'target_locations' in the link table. If these names are modern english names (e.g. 'Kaliningrad', 'Rome', etc.), our database will find the geo-coordinates. You need to be connected to the internet in order to retrieve coordinates. 
 
 If you are using places which are unlikely to be registered in any modern street atlas, you may want to provide Vistorian with the names and geo-coordinates you have. In this case, you can upload your own location table. 
 
