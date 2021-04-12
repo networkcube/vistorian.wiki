@@ -35,7 +35,7 @@ var elements = {nodes: [n1, n2], links: [l1, l2, l3]}
 
 To highlight nodes, links, or any other [[data object|Query API]], call one of the  following methods in your visualizations. A corresponding highlight-message is propagated to all views in your browser.
 
-````typescript
+```typescript
     networkcube.highlight(action:string, compound:ElementCompound);
 ```
 
@@ -67,7 +67,7 @@ m.idCompound.links
 
 To highlight nodes, links, or any other [[data object|Query API]], call one of the  following methods in your visualizations. A corresponding highlight-message is propagated to all views in your browser.
 
-````typescript
+```typescript
     networkcube.selection(action:string, compound:ElementCompound, selectionId?:number);
 ```
 
