@@ -85,7 +85,7 @@ We currently provide four [ready-to-use visualizations](Visualization-Manual) wi
 
 Messages will be send to all visualizations that run in your browser. 
 
-###Visualization in a window:
+### Visualization in a window:
 
 Opens your visualization in a new browser window:
 
@@ -96,7 +96,7 @@ networkcube.openVisualizationWindow(
     'dataSetName');
 ```
 
-###Show Visualization in new Tab:
+### Show Visualization in new Tab:
 
 ```typescript
 networkcube.openVisualizationTab(
