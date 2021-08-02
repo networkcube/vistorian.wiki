@@ -6,6 +6,9 @@
 * `package.json` specifies routines
   * `build`: `tsc --pretty false && rollup -c`
   * node dependencies for a package.
+* packages are published on [https://www.npmjs.com](https://www.npmjs.com) under their same name.
+
+To learn more about the specific development with each package, check the individual repositories.
 
 # Repositories
 
