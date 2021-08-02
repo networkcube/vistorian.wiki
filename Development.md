@@ -1,4 +1,10 @@
-# General 
+# General Information
+
+* The Vistorian and its modules are written in Typescript.  
+*
+ tuses `rollup` (`rollup.config.js`) to compile the `ts` files to `js`.
+
+
 
 # Repositories
   * [`vistorian-core`](https://github.com/networkcube/vistorian-core): core functionality for loading and storing networks, querying the graph, etc.
