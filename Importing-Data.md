@@ -77,6 +77,7 @@ A link schema can have the following attributes:
 Tables used in the basic import have to be **normalized** and must link node, link, and location tables through IDs. That means: 
 
 * Each table's first column is an id (e.g., a node id, link id, location id).
+* Ids start from `0`.
 * `source` and `target` (in linktable) contain ids in the node table. 
 * `location` (in nodetable) contains ids that link to a location table. 
 
