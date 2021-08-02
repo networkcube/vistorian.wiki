@@ -40,8 +40,6 @@ You can include the core functionality (`vistorian-core`) and its [visualization
 * import your data 
 * call a visualization. 
 
-See a full description of an [example application here](Example-Application).
-
 
 # Repositories
 
@@ -61,5 +59,5 @@ See a full description of an [example application here](Example-Application).
 * [Messages API](Messages-API)
 * [Widget API](Widget-API)
 * [Create Bespoke Visualizations for the Vistorian](../../wiki/Create-Bespoke-Visualizations)
-* [Example Application](Example-Application)
+* [Example Application](https://github.com/benjbach/networknarratives-vistorian)
 * [Web-dev Cheat Sheet](Web-dev-Cheat-Sheet)
