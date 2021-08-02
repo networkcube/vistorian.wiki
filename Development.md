@@ -13,11 +13,11 @@ To learn more about the specific development with each package, check the indivi
 
 # Development Scenarios
 
-## Fix Issues
+## a) Fix Issues
 
 Each repository has a list of open issues. Create issues if you find them. If you fix an issue in any of the repositories, create a branch/cloned repo and submit a push request to the respective repo's `main` branch. We will test and create the respective `npm` patch if successful.
 
-## Create a new visualization
+## b) Create a new visualization
 
 The aim of Vistorian is to provide a range of out-of-the-shelf visualizations for networks with the following characteristics: 
 
@@ -32,7 +32,7 @@ You can create your own visualization by including `vistorian-core`. If you want
 
 Find [more information of how to create bespoke visualizations](Create-Bespoke-Visualizations).
 
-## Build your own application
+## c) Build your own application
 
 You can include the core functionality (`vistorian-core`) and its [visualization packages](#repositories)). All you need is to 
 * load the `vistorian-core` node module
