@@ -6,11 +6,23 @@
 * `package.json` specifies routines
   * `build`: `tsc --pretty false && rollup -c`
   * node dependencies for a package.
+  * If you want to use the `npm`-packages for development, make sure the `package.json` is showing the respective version numbers for each vistorian dependency. If you are using your local copy that you may use for development, link those dependencies to `file:../<vistorian-package-here>`.
 * packages are published on [https://www.npmjs.com](https://www.npmjs.com) under their same name.
 
 To learn more about the specific development with each package, check the individual repositories and their Read-me.
 
-## Repositories
+# Development Scenarios
+
+## Fixing Issues
+
+Each repository has a list of open issues. Create issues if you find them. If you fix an issue in any of the repositories, create a branch/cloned repo and submit a push request to the respective repo's `main` branch. We will test and create the respective `npm` patch if successful.
+
+## Creating a new visualization
+
+
+
+
+# Repositories
 
   * [`vistorian-core`](https://github.com/networkcube/vistorian-core): core functionality for loading and storing networks, querying the graph, etc. 
   * [`vistorian-web`](https://github.com/networkcube/vistorian-web): a fully implemented web-application using all Vistorian packages. 
@@ -20,7 +32,7 @@ To learn more about the specific development with each package, check the indivi
   * [`vistorian-map`](https://github.com/networkcube/vistorian-map): a geographic map visualization with overlaid links and nodes. Nodes can change positions over time.  
   * [`vistorian-bookmarkbrowser`](https://github.com/networkcube/vistorian-bookmarkbrowser): a menu widget that 
 
-## Development resources:
+# Development resources:
 
 * [Importing data](Importing-Data)
 * [Node and Link Schemas](Node-and-Link-Schemas)
