@@ -1,4 +1,4 @@
-# Development 
+# General 
 
 # Repositories
   * [`vistorian-core`](https://github.com/networkcube/vistorian-core): core functionality for loading and storing networks, querying the graph, etc.
@@ -12,6 +12,8 @@
 # Development resources:
 
 * [Importing data](Importing-Data)
+* [Node and Link Schemas](Node-and-Link-Schemas)
 * [Graph Query API](Graph-Query-API)
 * [Messages API](Messages-API)
 * [Widget API](Widget-API)
+* [Create Bespoke Visualizations for the Vistorian](../../wiki/Create-Bespoke-Visualizations)
