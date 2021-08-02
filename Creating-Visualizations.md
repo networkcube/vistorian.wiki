@@ -1,3 +1,5 @@
+# Create Bespoke Visualizations for the Vistorian
+
 NetworkCube is a platform to allow multiple visualizations to be synchronized. This synchronization includes data as well as user triggered interaction. The core of this sychronization are [messages](Networkcube Messages). This section explains the basic architecture of networkcube and how you prepare or build your own visualization using networkcube. 
 
 Integrating networkcube with your visualization requires the following steps: 
