@@ -63,6 +63,8 @@ m.idCompound.links
 ...
 ```
 
+See here for an [example on highlighting](Example0-Highlighting).
+
 ## Selection Message
 
 To highlight nodes, links, or any other [[data object|Query API]], call one of the  following methods in your visualizations. A corresponding highlight-message is propagated to all views in your browser.
