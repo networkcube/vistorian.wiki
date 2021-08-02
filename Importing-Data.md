@@ -87,29 +87,7 @@ Importing data in this way helps keeping the memory load small and load bigger n
 
 Using the basic import is recommended only if no proper importer is available. The Vistorian provides functions for some common data formats. 
 
-
-
-Here's the snippet you can start from.
-
-```typescript
-    var linkSchema = {  source:0, 
-                        target:1, 
-                        weight:2, 
-                        time:3, 
-                        linkType:4 }
-    var myDataSet = networkcube.loadLinkTable('myData.csv', importAndVisualize, linkSchema, ',', 'YYYY') 
-    var session = 'benSocialNetworks'
-    function importAndVisualize(dataset){
-
-        // import data into localstorage. 
-        networkcube.importData(session, dataset);
-
-        // go on and visualize data, e.g. (see below for more information)
-        networkcube.openVisualizationWindow(session, visualizationURL, dataSet.name) {
-    }
-```
-
-##  Load CSV table with one link per row
+## LoadLinkTable()
 
 `networkcube.loadLinkTable(url, callBack, linkSchema, delimiter, timeFormat?)`
 
