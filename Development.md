@@ -1,4 +1,4 @@
-# General Information
+## General Information
 
 * The Vistorian and its modules are written in Typescript (TS) using Node.js.
 * The `tsconfig.json` specifies the transpilation process from TS to JS. 
@@ -10,7 +10,7 @@
 
 To learn more about the specific development with each package, check the individual repositories and their Read-me.
 
-# Repositories
+## Repositories
 
   * [`vistorian-core`](https://github.com/networkcube/vistorian-core): core functionality for loading and storing networks, querying the graph, etc. 
   * [`vistorian-web`](https://github.com/networkcube/vistorian-web): a fully implemented web-application using all Vistorian packages. 
@@ -20,7 +20,7 @@ To learn more about the specific development with each package, check the indivi
   * [`vistorian-map`](https://github.com/networkcube/vistorian-map): a geographic map visualization with overlaid links and nodes. Nodes can change positions over time.  
   * [`vistorian-bookmarkbrowser`](https://github.com/networkcube/vistorian-bookmarkbrowser): a menu widget that 
 
-# Development resources:
+## Development resources:
 
 * [Importing data](Importing-Data)
 * [Node and Link Schemas](Node-and-Link-Schemas)
