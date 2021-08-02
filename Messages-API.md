@@ -44,11 +44,12 @@ The `action` argument specifies ''what happens'' to the set of elements specifie
 * `add` the passed elements to the currently highlighted elements. Elements already selected are ignored. 
 * `remove` the passed elements from the currently highlighted elements.
 * `set` the passed elements as uniquely highlighted, i.e. de-highlighted all other elements.  
+* `reset` resets any highlighted element.  
 
 To reset all data objects of a certain type (node, link, time, location, nodepair, time): 
 
 ```typescript
-networkcube.resetHighlight(elementType:string)
+windows.vc.main.highlight('reset')
 ```
 
 The handler for the highlight event is:
