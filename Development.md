@@ -55,6 +55,7 @@ See a full description of an [example application here](Example-Application).
 
 # More Development resources:
 
+* [Start Local Development](Start-Development)
 * [Importing data](Importing-Data)
 * [Node and Link Schemas](Node-and-Link-Schemas)
 * [Graph Query API](Graph-Query-API)
