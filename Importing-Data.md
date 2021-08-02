@@ -1,9 +1,11 @@
-This page lists functions to load data into networkcube. There are two main ways to load data:
- 
-1. ''Manually'': you need to create node table, edge table, node schema, and link schema. This is explained at the section [Home](Home). 
-2. Through __importers__ that can read a specific data format. For this, read on.
+The Vistorian has two ways of importing data. 
+1. **Basic:** you need to create a node table, edge table, node schema, and link schema. This is explained at the section [Home](Home). 
+2. Through **importers** that can read a specific data format. Eventually, all importers use the basic import above, which acts as a bottleneck format.
 
-If data is loaded other than through one of the importers, the `DataSet` object must be created manually: 
+
+# Basic import
+ 
+If data is loaded other than through one of the importers, a `DataSet` object must be created manually. A dataset object looks as follows:
 
 ```typescript
 var dataset = new networkcube.DataSet({
@@ -14,12 +16,78 @@ var dataset = new networkcube.DataSet({
     linkSchema: {id:0, source:1, target:2} // some link schema
 });
 ```
+All these information are required and mandatory. They guarantee that the network is in minimal format. For basic data import, it takes two tables: 
 
-Once the `DataSet` object is obtained, it can be imported via: 
+* a node table that contains one row per node with its respective attributes, and 
+* a link table that contains one row per link with its respective attributes.
+
+Once the `DataSet` object is created, it can be imported via: 
 
 ```typescript
-    networkcube.importData(mySession, dataSet);
+    var session= 'someSessionStringHere;
+    window.vc.main.importData(session, dataSet);
 ```
+
+Again, this method is not recommended for use, unless there is no suitable [importer function](#importers). 
+
+## Node and Link Schemas
+
+The respective node and link schemas are simple JSON objects that map columns to data attributes
+
+For example, 
+```typescript
+var nodeSchema = 
+{
+   id:0 
+}
+var linkSchema = 
+{
+   id:0, 
+   source:1, 
+   target:2 
+}
+```
+The above code creates two schemas assigning the **required** attributes for each type, node and link.
+
+You can add optional properties to any schema, e.g. an age to a node, or some other value to a link; just specify the attribute in the respective schema and make sure the table column is valid. The property will be added to the schema. 
+
+### Node Schema
+
+A node schema can have the following attributes: 
+* `id` (**required**) - Node ID. Must be unique, start with 0, and running.
+* `label` (_optional_) - Label shown for this node. If not provided, node ID should be shown.
+* `location` (_optional_) - a node's geographic location. Can change over time.
+* `time` (_optional_) - associates a time stamp to this node. Attributes in this row are valid only at this time stamp. This can be used to, e.g. change a node's type or label over time.
+* `nodeType` (_optional_) - a node's type 
+
+### Link Schema
+
+A link schema can have the following attributes: 
+
+* `id` (**required**) - Node ID. Must be unique, start with 0, and running.
+* `source` (**required**) - ID of source node
+* `target` (**required**) - ID of target node
+* `time` (_optional_) - associates a time stamp to this node. Attributes in this row are valid only at this time stamp. This can be used to, e.g. change a node's type or label over time.
+* `weight` (_optional_) - an edge's weight. Can change with time
+* `linkType` (_optional_) - a link's type. Can change over time
+* `directed` (_optional_) - if a link is directed or not. If not explicitly indicated a link is seen as _directed_.
+
+## Table Formatting
+
+Tables used in the basic import have to be **normalized** and must link node, link, and location tables through IDs. That means: 
+
+* Each table's first column is an id (e.g., a node id, link id, location id).
+* `source` and `target` (in linktable) contain ids in the node table. 
+* `location` (in nodetable) contains ids that link to a location table. 
+
+
+Importing data in this way helps keeping the memory load small and load bigger networks. 
+
+# Importers
+
+Using the basic import is recommended only if no proper importer is available. The Vistorian provides functions for some common data formats. 
+
+
 
 Here's the snippet you can start from.
 
@@ -40,59 +108,6 @@ Here's the snippet you can start from.
         networkcube.openVisualizationWindow(session, visualizationURL, dataSet.name) {
     }
 ```
-
-# Node and Link Schemas
-
-
-For data import, networkcube uses two tables: 
-
-* a node table that contains one row per node with its respective attributes, and 
-* a link table that contains one row per link with its respective attributes.
-
-The respective node and link schemas are simple JSON objects that map columns to data attributes
-
-For example, 
-```typescript
-var nodeSchema = {id:0}
-var linkSchema = {id:0, source:1, target:2}
-```
-creates two schemas assigning the **required** attributes for each type, node and link.
-
-You can add user-defined properties to any schema, e.g. an age to a node, or some other value to a link; just specify the attribute in the respective schema and make sure the table column is valid. The property will be added to the schema. To query user-defined properties use the `.attr(..)` function:
-
-```typescript
-    var network = networkcube.getDynamicNetwork();
-    var myLinkProperty = network.link(0).attr('myPropertyName')
-```
-## Node Schema
-
-* `id` (**required**) - Node ID. Must be unique, start with 0, and running.
-* `label` (_optional_) - Label shown for this node. If not provided, node ID should be shown.
-* `location` (_optional_) - a node's geographic location. Can change over time.
-* `time` (_optional_) - associates a time stamp to this node. Attributes in this row are valid only at this time stamp. This can be used to, e.g. change a node's type or label over time.
-* `nodeType` (_optional_) - a node's type 
-
-## Link Schema
-
-* `id` (**required**) - Node ID. Must be unique, start with 0, and running.
-* `source` (**required**) - ID of source node
-* `target` (**required**) - ID of target node
-* `time` (_optional_) - associates a time stamp to this node. Attributes in this row are valid only at this time stamp. This can be used to, e.g. change a node's type or label over time.
-* `weight` (_optional_) - an edge's weight. Can change with time
-* `linkType` (_optional_) - a link's type. Can change over time
-* `directed` (_optional_) - if a link is directed or not. If not explicitly indicated a link is seen as _directed_.
-
-
-
-# Importers
-
-Importers are pre-defined functions that convert a standard data format into the networkcube data format.
-
-Each of the following methods require two parameters: 
-
-* `url` indicates the data file to load from. Since internally networkcube uses HTTP calls, the `url` source must be reachable via HTTP and can include server-side scripts, such as PHP.
-* `callback` returns a `networkcube.DataSet` objects that contains the formatted node and link tables. Usually, all that is necessary is the following.
-
 
 ##  Load CSV table with one link per row
 
