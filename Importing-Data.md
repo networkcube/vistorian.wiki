@@ -89,19 +89,21 @@ Using the basic import is recommended only if no proper importer is available. T
 
 ## LoadLinkTable()
 
-`networkcube.loadLinkTable(url, callBack, linkSchema, delimiter, timeFormat?)`
+```typescript
+networkcube.loadLinkTable(url, callBack, linkSchema, delimiter, timeFormat?)`
+```
 
 This function reads a table in link format (each row is a link) with table columns indicating link attributes such as source, target, weight, time, etc. A link's weight at different time points must be indicated by another row. Below an example of a CSV formatted file, but the file ending can be anything.
-
+```csv
     source, target, weight, time, type
     Ana, Bob, 4, 2010, letters
     Ana, Bob, 10, 2010, visits  
     Cyril, Ana, 10, 2009, visits
-    ...
+```
 
-### Parameter `linkschema`
 The function must deliver a `linkSchema`, which is a simple json object specifying which column of the input table maps to which attribute. For the example above, the `linkschema` would look as follows:
 
+```typescript
     {
         source: 0,
         target: 1,
@@ -109,6 +111,7 @@ The function must deliver a `linkSchema`, which is a simple json object specifyi
         linkType: 4,
         time: 3
     }
+```
 
 Note that not every attribute or column must be assigned. Non-assigned columns will be ignored and not imported into networkcube. If an attribute is not assigned a column, this attribute is ignored by the visualizations. E.g. if no `linkType` is set, no link types are shown. If no `time` is specified, the network will show as a static non-temporal network. 
 
