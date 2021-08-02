@@ -12,7 +12,7 @@ To learn more about the specific development with each package, check the indivi
 
 # Repositories
 
-  * [`vistorian-core`](https://github.com/networkcube/vistorian-core): core functionality for loading and storing networks, querying the graph, etc.
+  * [`vistorian-core`](https://github.com/networkcube/vistorian-core): core functionality for loading and storing networks, querying the graph, etc. 
   * [`vistorian-web`](https://github.com/networkcube/vistorian-web): a fully implemented web-application using all Vistorian packages. 
   * [`vistorian-nodelink`](https://github.com/networkcube/vistorian-nodelink): an interactive node-link diagram implementation with time-slider and interactive filtering
   * [`vistoeian-matrix`](https://github.com/networkcube/vistorian-matrix): a interactive adjacency matrix with different matrix ordering mechanisms, timeslider, and filtering mechanisms
@@ -28,3 +28,4 @@ To learn more about the specific development with each package, check the indivi
 * [Messages API](Messages-API)
 * [Widget API](Widget-API)
 * [Create Bespoke Visualizations for the Vistorian](../../wiki/Create-Bespoke-Visualizations)
+* [Example Application](Example-Application)
