@@ -63,7 +63,7 @@ m.idCompound.links
 ...
 ```
 
-See here for an [example on highlighting](Example0-Highlighting).
+See here for an [example on highlighting](Example-Highlighting).
 
 ## Selection Message
 
