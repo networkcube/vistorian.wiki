@@ -39,12 +39,14 @@ To highlight nodes, links, or any other [[data object|Query API]], call one of t
     networkcube.highlight(action:string, compound:ElementCompound, params?:any);
 ```
 
-The `action` argument specifies ''what happens'' to the set of elements specified in the `elementCompound`.
+The `action` argument specifies ''what happens'' to the set of elements specified in the `elementCompound`. In the below examples, any highlighting is temporary.
  
 * `add` the passed elements to the currently highlighted elements. Elements already selected are ignored. 
 * `remove` the passed elements from the currently highlighted elements.
 * `set` the passed elements as uniquely highlighted, i.e. de-highlighted all other elements.  
 * `reset` resets any highlighted element.  
+
+With the below examples, any highligting is permanent. Both sorts of highlighting are independent.
 
 * `addFreeze` the passed elements to the currently highlighted elements. Elements already selected are ignored. 
 * `removeFreeze` the passed elements from the currently highlighted elements.
@@ -54,8 +56,14 @@ The `action` argument specifies ''what happens'' to the set of elements specifie
 To reset all data objects of a certain type (node, link, time, location, nodepair, time): 
 
 ```typescript
-windows.vc.main.highlight('reset')
+windows.vc.main.highlight('reset') 
 ```
+or
+
+```typescript
+windows.vc.main.highlight('resetFreeze') 
+```
+ 
 
 The handler for the highlight event is:
 ```typescript
