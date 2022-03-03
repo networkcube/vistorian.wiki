@@ -36,7 +36,7 @@ var elements = {nodes: [n1, n2], links: [l1, l2, l3]}
 To highlight nodes, links, or any other [[data object|Query API]], call one of the  following methods in your visualizations. A corresponding highlight-message is propagated to all views in your browser.
 
 ```typescript
-    networkcube.highlight(action:string, compound:ElementCompound);
+    networkcube.highlight(action:string, compound:ElementCompound, params?:any);
 ```
 
 The `action` argument specifies ''what happens'' to the set of elements specified in the `elementCompound`.
@@ -45,6 +45,11 @@ The `action` argument specifies ''what happens'' to the set of elements specifie
 * `remove` the passed elements from the currently highlighted elements.
 * `set` the passed elements as uniquely highlighted, i.e. de-highlighted all other elements.  
 * `reset` resets any highlighted element.  
+
+* `addFreeze` the passed elements to the currently highlighted elements. Elements already selected are ignored. 
+* `removeFreeze` the passed elements from the currently highlighted elements.
+* `setFreeze` the passed elements as uniquely highlighted, i.e. de-highlighted all other elements.  
+* `resetFreeze` resets any highlighted element.  
 
 To reset all data objects of a certain type (node, link, time, location, nodepair, time): 
 
