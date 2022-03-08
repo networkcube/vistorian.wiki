@@ -137,7 +137,7 @@ deleteSelection(selection:Selection);
 setCurrentSelection(selection:Selection);
 ```
 
-with a selection name and the types of objects it holds (node, link, time, nodePair, location).
+With a selection name and the types of objects it holds (node, link, time, nodePair, location).
 
 The respective handlers are: 
 ```typescript
@@ -148,6 +148,13 @@ networkcube.addEventListener('setCurrentSelectionId', callBack(m))
 
 The passed message contains: 
 * the selection `id`.
+
+To create, e.g., a selection for nodes and add some nodes with a specific color, do this: 
+
+```
+var s:Selection = messenger.createSelection('node', 'Cluster 1')
+messenger.setSelectionColor(s,'#f00');
+messenger.selection('add', {nodes: [my-nodes-here]}, s.id);```
 
 ## Set Selection Color, Visibility, and Priority 
 
